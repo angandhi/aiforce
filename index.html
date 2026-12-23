@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AIforce Foundations Practice Exam, v2, by Anil Gandhi</title>
+<meta name="claude:search" content="An interactive practice exam for the Salesforce Certified AIforce Foundations certification, with about 145 scenario-based multiple-choice and multiple-select questions and explanations. Take a timed 40-question mock weighted like the real exam, drill one domain or only the newly added questions with instant feedback, or browse every question in a study list. Clean Salesforce-blue design with a domain blueprint bar, question navigator and per-domain score breakdown. Also known as a quiz, mock test or cert prep for Headless Toolkit, HXL widgets, Slack, Agentforce Coworker, AI Skills and Marketing Cloud Next skills.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F7FC;--surface:#FFFFFF;--surface-2:#EAF1FA;--ink:#032D60;--body:#1E3A5F;--muted:#5A6E8C;--line:#D5E0EE;
+  --brand:#0176D3;--brand-deep:#014486;--on-brand:#FFFFFF;--band:#0176D3;--band-ink:#FFFFFF;--band-muted:#CFE6FA;
+  --c-h:#0176D3;--c-k:#7A4FD6;--c-s:#8A2D8F;--c-c:#0B827C;
+  --ok:#2E844A;--ok-bg:#E6F4EA;--bad:#BA0517;--bad-bg:#FDECEC;--flag:#C26A00;
+  --shadow:0 1px 2px rgba(3,45,96,.06),0 8px 24px rgba(3,45,96,.06);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#08172B;--surface:#0F2240;--surface-2:#16304F;--ink:#EAF2FC;--body:#C9D7EA;--muted:#93A6C2;--line:#23406A;
+  --brand:#3DA2F2;--brand-deep:#8CC8F8;--on-brand:#03213F;--band:#0B3A6B;--band-ink:#FFFFFF;--band-muted:#A9CCEB;
+  --c-h:#3DA2F2;--c-k:#AE90F2;--c-s:#D58BDB;--c-c:#3CC4B9;
+  --ok:#5BCB85;--ok-bg:#11372A;--bad:#FF7A7A;--bad-bg:#3D1620;--flag:#F2A93B;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#08172B;--surface:#0F2240;--surface-2:#16304F;--ink:#EAF2FC;--body:#C9D7EA;--muted:#93A6C2;--line:#23406A;
+  --brand:#3DA2F2;--brand-deep:#8CC8F8;--on-brand:#03213F;--band:#0B3A6B;--band-ink:#FFFFFF;--band-muted:#A9CCEB;
+  --c-h:#3DA2F2;--c-k:#AE90F2;--c-s:#D58BDB;--c-c:#3CC4B9;
+  --ok:#5BCB85;--ok-bg:#11372A;--bad:#FF7A7A;--bad-bg:#3D1620;--flag:#F2A93B;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);color-scheme:dark;}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;color:var(--ink);margin:0;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+img{max-width:100%}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:60px}
+.mark{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none;background:none;border:0;padding:0}
+.mark svg{flex:none}
+.mark small{display:block;font-weight:500;color:var(--muted);font-size:12px;line-height:1.1}
+.top .sp{flex:1}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px}
+.ghost:hover{border-color:var(--brand);color:var(--brand)}
+
+/* hero */
+.band{background:var(--band);color:var(--band-ink);position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;right:-120px;top:-140px;width:520px;height:520px;border-radius:50%;border:70px solid rgba(255,255,255,.06);pointer-events:none}
+.hero{padding:56px 0 48px;display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:end;position:relative;z-index:1}
+.hero h1{color:var(--band-ink);font-size:clamp(34px,5vw,56px);line-height:1.02;font-weight:800;letter-spacing:-.025em}
+.hero .byline{margin:12px 0 0;font-size:16px;font-weight:600;color:var(--band-ink)}
+.hero p{color:var(--band-muted);font-size:18px;max-width:52ch;margin:18px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{border:0;border-radius:10px;padding:13px 20px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.btn-light{background:#fff;color:#014486}
+.btn-light:hover{background:#EAF4FD}
+.btn-line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.btn-line:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.btn-primary{background:var(--brand);color:var(--on-brand)}
+.btn-primary:hover{background:var(--brand-deep);color:var(--surface)}
+.btn-quiet{background:var(--surface-2);color:var(--ink)}
+.btn-quiet:hover{background:var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(255,255,255,.18);border-radius:14px;overflow:hidden}
+.facts div{background:var(--band);padding:18px 20px}
+.facts b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:34px;line-height:1;font-weight:700;color:#fff}
+.facts span{font-size:14px;color:var(--band-muted)}
+
+/* blueprint */
+.section{padding:44px 0}
+.section h2{font-size:28px;margin-bottom:6px}
+.lede{color:var(--muted);margin:0 0 22px;max-width:62ch}
+.bp-bar{display:flex;height:64px;border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.bp-bar button{border:0;color:#fff;text-align:left;padding:10px 14px;display:flex;flex-direction:column;justify-content:center;min-width:0;transition:filter .15s}
+.bp-bar button:hover{filter:brightness(1.08)}
+.bp-bar b{font-family:"Bricolage Grotesque",sans-serif;font-size:22px;line-height:1}
+.bp-bar span{font-size:13px;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doms{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
+.dom{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--dc);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.dom h3{font-size:18px;line-height:1.2}
+.dom p{margin:0;font-size:14px;color:var(--muted);flex:1}
+.dom .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.dom .meta strong{color:var(--ink)}
+.dom button{align-self:flex-start;background:transparent;border:1.5px solid var(--dc);color:var(--dc);border-radius:8px;padding:7px 12px;font-weight:700;font-size:14px}
+.dom button:hover{background:var(--dc);color:var(--surface)}
+
+/* modes */
+.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.mode{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.mode.feature{background:var(--surface-2);border-color:transparent}
+.mode h3{font-size:21px}
+.mode p{margin:0;color:var(--muted);font-size:15px;flex:1}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:var(--surface);color:var(--body);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.field-label{font-size:13px;font-weight:600;color:var(--muted)}
+
+/* history */
+.hist{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+.hist th,.hist td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}
+.hist th{font-size:13px;color:var(--muted);font-weight:600;background:var(--surface-2)}
+.hist tr:last-child td{border-bottom:0}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
+.tag.pass{background:var(--ok-bg);color:var(--ok)}
+.tag.fail{background:var(--bad-bg);color:var(--bad)}
+.scroll-x{overflow-x:auto}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--muted)}
+
+.sources{columns:2;column-gap:32px;font-size:14px;padding:0;margin:0;list-style:none}
+.sources li{break-inside:avoid;margin-bottom:8px}
+.sources a{color:var(--brand);text-decoration:none}
+.sources a:hover{text-decoration:underline}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:13px}
+
+/* quiz */
+.qtop{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.qtop .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.qcount{font-weight:700;color:var(--ink)}
+.qcount small{font-weight:500;color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink);background:var(--surface-2);border-radius:8px;padding:6px 10px}
+.timer.low{color:var(--bad);background:var(--bad-bg)}
+.rail{display:flex;gap:2px;height:5px}
+.rail i{flex:1;background:var(--line)}
+.rail i.ans{background:var(--brand)}
+.rail i.ok{background:var(--ok)}
+.rail i.bad{background:var(--bad)}
+.rail i.cur{background:var(--ink)}
+.qgrid{display:grid;grid-template-columns:1fr 260px;gap:28px;padding:32px 0 60px;align-items:start}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:32px;box-shadow:var(--shadow)}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--dc)}
+.newtag{margin-left:4px;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;background:var(--surface-2);color:var(--ink)}
+.chip::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--dc)}
+.qtext{font-family:Figtree,sans-serif;font-size:21px;line-height:1.45;font-weight:600;color:var(--ink);margin:14px 0 8px;max-width:68ch}
+.pick{display:inline-block;background:var(--surface-2);color:var(--ink);font-size:13px;font-weight:700;border-radius:6px;padding:3px 9px;margin-bottom:18px}
+.opts{display:flex;flex-direction:column;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--body);font-size:16px;line-height:1.45;transition:border-color .12s,background .12s}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);color:var(--ink);font-weight:700;font-size:14px}
+.opt.multi .k{border-radius:50%}
+.opt[aria-pressed="true"]{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 8%,var(--surface))}
+.opt[aria-pressed="true"] .k{background:var(--brand);color:var(--on-brand)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .k{background:var(--ok);color:var(--surface)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .k{background:var(--bad);color:var(--surface)}
+.opt:disabled{cursor:default}
+.opt .note{display:block;font-size:13px;font-weight:700;margin-top:4px}
+.opt.right .note{color:var(--ok)}.opt.wrong .note{color:var(--bad)}
+.explain{margin-top:20px;border-radius:12px;padding:18px 20px;background:var(--surface-2);border-left:4px solid var(--brand)}
+.explain.ok{border-left-color:var(--ok)}.explain.bad{border-left-color:var(--bad)}
+.explain h3{font-size:17px;margin-bottom:6px;font-family:Figtree,sans-serif;font-weight:700}
+.explain p{margin:0;max-width:70ch}
+.qactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;align-items:center}
+.qactions .sp{flex:1}
+.flagbtn{background:transparent;border:1.5px solid var(--line);color:var(--body);border-radius:10px;padding:11px 14px;font-weight:600;font-size:14px}
+.flagbtn[aria-pressed="true"]{border-color:var(--flag);color:var(--flag)}
+.nav{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px)}
+.nav h3{font-size:15px;font-family:Figtree,sans-serif;font-weight:700;margin-bottom:12px}
+.navgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.navgrid button{aspect-ratio:1;border:1.5px solid var(--line);background:var(--surface);color:var(--body);border-radius:8px;font-size:13px;font-weight:600;padding:0;position:relative}
+.navgrid button.ans{background:var(--surface-2);border-color:var(--brand);color:var(--ink)}
+.navgrid button.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.navgrid button.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.navgrid button.cur{box-shadow:0 0 0 2px var(--ink)}
+.navgrid button.fl::after{content:"";position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:var(--flag)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:14px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1.5px solid var(--line)}
+.nav .btn{width:100%;justify-content:center;margin-top:16px}
+.keys{font-size:12px;color:var(--muted);margin-top:12px}
+.keys kbd{font:inherit;font-weight:700;background:var(--surface-2);border-radius:4px;padding:0 5px}
+
+.confirm{margin-top:16px;border:1.5px solid var(--flag);border-radius:12px;padding:14px;background:var(--surface)}
+.confirm p{margin:0 0 10px;font-size:14px}
+.confirm .row{display:flex;gap:8px}
+.confirm .btn{width:auto;margin:0;padding:9px 14px;font-size:14px}
+
+/* results */
+.res-hero{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center;padding:44px 0 28px}
+.ring{width:180px;height:180px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .v b{font-family:"Bricolage Grotesque",sans-serif;font-size:46px;color:var(--ink);line-height:1;display:block}
+.ring .v span{font-size:13px;color:var(--muted)}
+.res-hero h1{font-size:clamp(30px,4vw,44px);line-height:1.05}
+.res-hero p{color:var(--muted);margin:10px 0 18px;max-width:56ch}
+.bd{display:grid;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.bd-row{display:grid;grid-template-columns:220px 1fr 70px;gap:16px;align-items:center}
+.bd-row .nm{font-weight:600;color:var(--ink);font-size:15px}
+.bd-row .nm small{display:block;color:var(--muted);font-weight:500}
+.track{height:12px;background:var(--surface-2);border-radius:6px;position:relative}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--dc)}
+.track::after{content:"";position:absolute;left:65%;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.5}
+.bd-row .pc{text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.bd-note{font-size:13px;color:var(--muted)}
+.review{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+.rv{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:12px;padding:18px 20px}
+.rv.bad{border-left-color:var(--bad)}
+.rv .qtext{font-size:17px;margin:8px 0 10px}
+.rv ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.rv li{padding:6px 10px;border-radius:8px}
+.rv li.c{background:var(--ok-bg);color:var(--ink)}
+.rv li.w{background:var(--bad-bg);color:var(--ink)}
+.rv li b{font-size:12px;margin-left:6px}
+.rv li.c b{color:var(--ok)}.rv li.w b{color:var(--bad)}
+.rv p{margin:10px 0 0;font-size:14.5px;color:var(--body)}
+.filterbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:30px}
+.search{flex:1;min-width:200px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 14px;font:inherit}
+.search:focus{outline:none;border-color:var(--brand)}
+.count{color:var(--muted);font-size:14px}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:28px;padding:40px 0 36px}
+  .doms{grid-template-columns:repeat(2,1fr)}
+  .modes{grid-template-columns:1fr}
+  .qgrid{grid-template-columns:1fr}
+  .nav{position:static}
+  .navgrid{grid-template-columns:repeat(10,1fr)}
+  .sources{columns:1}
+}
+@media (max-width:600px){
+  .doms{grid-template-columns:1fr}
+  .bp-bar span{display:none}
+  .qcard{padding:22px 18px}
+  .qtext{font-size:18px}
+  .res-hero{grid-template-columns:1fr;justify-items:start}
+  .bd-row{grid-template-columns:1fr 54px}
+  .bd-row .track{grid-column:1/-1;grid-row:2}
+  .navgrid{grid-template-columns:repeat(8,1fr)}
+  .top .ghost.hide-sm{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+const DOMAINS={
+  H:{name:"AIforce and Headless Toolkit",w:34,exam:14,color:"var(--c-h)",blurb:"HXL building blocks and Playground, widgets as action output, hosted MCP servers, Metadata Grounding and Agent Identity."},
+  K:{name:"AI Skills",w:23,exam:9,color:"var(--c-k)",blurb:"What skills are, how they load and travel, and Marketing Cloud Next skills from ideation to monitoring."},
+  S:{name:"Slack",w:22,exam:9,color:"var(--c-s)",blurb:"Slackbot and MCP, Slack AI features and privacy, Slack Code, custom AI apps."},
+  C:{name:"Agentforce Coworker",w:21,exam:8,color:"var(--c-c)",blurb:"Capabilities, data sources, permissions, billing, setup and observability."}
+};
+const ORDER=["H","K","S","C"];
+let NEW=[];
+
+const Q=[
+/* ===== AIforce and Headless Toolkit ===== */
+{d:"H",q:"A sales VP wants reps to work with pipeline data from inside Claude and ChatGPT without opening Salesforce in a browser. Which Salesforce approach is built for this?",o:["The Headless Toolkit, which exposes Salesforce data, logic and actions through MCP, APIs, the CLI and skills","An Experience Cloud site embedded in an iframe","A scheduled Data Loader export to a shared drive","A custom Lightning page assigned to the sales profile"],a:[0],e:"AIforce and the Headless Toolkit decouple Salesforce from a fixed UI, so its data and actions show up in the apps people already use. The other options either still need a Salesforce UI or only move static data around."},
+{d:"H",q:"Which set lists the core building blocks of the Headless Toolkit?",o:["MCP servers, APIs, the Salesforce CLI, and AI skills (packaged in plugins)","Reports, dashboards, list views and Chatter","Profiles, roles, page layouts and record types","Process Builder, Workflow Rules, Visualforce and S-Controls"],a:[0],e:"Salesforce names MCP, plugins and AI skills, APIs and the Salesforce CLI as the building blocks behind headless development. Together they let any agent or tool work with Salesforce without a browser."},
+{d:"H",q:"What problem does the Headless Experience Layer (HXL) solve?",o:["It lets you build an interactive UI widget once and render it natively in Agentforce, ChatGPT, Claude and Slackbot","It migrates Salesforce Classic pages to Lightning Experience","It replaces the Salesforce mobile app with a browser-only version","It encrypts data at rest in Data 360"],a:[0],e:"HXL is a UI-technology-agnostic experience engine: “write once, run anywhere.” A widget such as a summary dashboard or an actionable table is defined once and renders natively on each target surface, so teams don’t rebuild it per channel."},
+{d:"H",q:"Which channels can HXL widgets currently be deployed to?",o:["Claude, through MCP","Slackbot, through MCP","The Agentforce Employee agent in Lightning Experience","Visualforce email templates","Salesforce Classic page layouts"],a:[0,1,2],e:"The supported list is the Agentforce Employee agent in Lightning Experience, plus ChatGPT, Claude and Slackbot through Model Context Protocol. Visualforce templates and Classic layouts aren’t HXL targets."},
+{d:"H",q:"HXL widgets work in MCP clients beyond Salesforce’s own list because they follow which industry standard?",o:["The MCP Apps standard","SAML 2.0","WSDL 1.1","The Open Graph protocol"],a:[0],e:"HXL widgets are compatible with the MCP Apps standard, so a widget works in any client that supports MCP Apps. SAML is for single sign-on, WSDL describes SOAP services and Open Graph is for link previews."},
+{d:"H",q:"In HXL terms, how do you describe ChatGPT on a phone compared with ChatGPT on a laptop?",o:["The same channel on two different surfaces","Two different channels on the same surface","Two different widgets","Two different namespaces"],a:[0],e:"A channel is the application people use (ChatGPT, Claude). A surface is the specific device or environment where that channel renders (mobile, desktop). The widget stays the same across both."},
+{d:"H",q:"A security reviewer asks whether an HXL widget shown in Claude could reveal records the user can’t see in Salesforce. What’s the right answer?",o:["No. HXL experiences inherit Salesforce’s native permissions and sharing model","Yes. External surfaces run as a system administrator","Yes, unless an admin builds a separate sharing model for each surface","No, because widgets can only show static text"],a:[0],e:"“Inherited security” is one of HXL’s stated advantages: every experience automatically inherits Salesforce permissions and sharing. Widgets can show live data when connected to a Lightning type, so the last option is also wrong."},
+{d:"H",q:"Which HXL advantage refers to defining interactions with Custom Lightning Types so you don’t need custom API bridges between your org and each external UI surface?",o:["Reduced integration tax","Operational agility","Deterministic governance","Inherited security"],a:[0],e:"Reduced integration tax means no bespoke API bridge per surface. Operational agility is “build once, deploy anywhere”; deterministic governance is shared guardrails; inherited security is native permissions and sharing."},
+{d:"H",q:"Your compliance team wants every AI interaction, whether it happens in Agentforce or ChatGPT, to follow the same business rules and guardrails. Which HXL advantage addresses this?",o:["Deterministic governance","Reduced integration tax","Operational agility","Progressive disclosure"],a:[0],e:"Deterministic governance grounds all AI interactions in the same metadata and the same deterministic business rules through centrally managed guardrails, wherever the interaction happens. Progressive disclosure is a skills-loading concept, not an HXL advantage."},
+{d:"H",q:"A team wants to try HXL widget ideas with mock data and preview them across surfaces before deploying anything to an org. Where should they start?",o:["The HXL Playground","The Lightning Types page in Setup","A production change set","The Slack Marketplace"],a:[0],e:"The HXL Playground lets you compose widgets as declarative JSON, preview them across surfaces with mock data and copy the result into a project. Salesforce says not to use the Lightning Types page in Setup for types that reference widgets. Agentforce Vibes is the other suggested way to build widgets."},
+{d:"H",q:"HXL is in beta. What must happen in an org before anyone can use HXL widgets there?",o:["An admin turns on the beta in Headless Experience Layer Settings in Setup","A Slack admin installs an HXL app from the Slack Marketplace","Salesforce Support provisions a separate HXL org","Every end user installs the Salesforce CLI"],a:[0],e:"From Setup, an admin opens Headless Experience Layer Settings, reviews the beta terms and turns on the toggle (API version 67.0 and later). The CLI is a developer tool for deploying widgets, not something every user needs."},
+{d:"H",q:"To show an HXL widget inside Claude or Slackbot, what must exist on the Salesforce side?",o:["A custom MCP server with a tool that returns the data and is wired to the widget","A standard MCP server edited to include the widget","A Visualforce page published to a public site","An Experience Cloud community"],a:[0],e:"Using HXL on MCP channels requires a custom MCP server (new or existing) with the associated tools and resources. Standard servers can’t be edited, so they can’t be wired to your widget."},
+{d:"H",q:"Which statement about HXL widgets and Slack is accurate today?",o:["HXL widgets don’t render when an MCP server returns Block Kit for Slackbot","HXL widgets can render only in Slack, not in Claude","HXL widgets replace Block Kit in every Slack app","HXL widgets need a code channel to render"],a:[0],e:"Salesforce’s docs warn that HXL widgets don’t currently render with Block Kit for Slackbot, which extends MCP Apps so servers can return native Slack Block Kit JSON. HXL works in Claude too, and code channels aren’t involved."},
+{d:"H",q:"An HXL widget needs to show live data returned by an action instead of fixed text. What connects the widget to that data?",o:["A custom Lightning type whose properties are mapped to the widget’s attributes","A Slack workflow","A report subscription","An email template"],a:[0],e:"To render dynamic data, you connect the widget to a custom Lightning type and map its properties to attributes in the widget’s schema. A widget without that mapping can only display static content."},
+{d:"H",q:"What is the Model Context Protocol (MCP)?",o:["An open standard for connecting AI applications to external systems, tools and data","A Salesforce-only API that works only inside Lightning Experience","A file format for exporting Slack messages","A pricing model for AI credits"],a:[0],e:"MCP is an open-source standard. Salesforce and Slack both use it so any compatible AI client can securely reach their data and actions."},
+{d:"H",q:"Why does Salesforce describe its Hosted MCP Servers as a universal connector?",o:["You configure a server once in Salesforce, and any MCP-compatible client can connect with standard OAuth","Each AI tool gets its own hand-coded integration","It copies all org data into each AI vendor’s database","It works only with Agentforce agents"],a:[0],e:"Instead of building a custom integration for every AI tool, you set up the server once and Claude, ChatGPT, Cursor or a custom agent can connect through OAuth, acting for authorized users inside Salesforce’s security perimeter."},
+{d:"H",q:"When is a Salesforce Hosted MCP Server the right choice?",o:["Your AI client already supports MCP","You want each user’s agent actions to respect that user’s Salesforce permissions","You want agents to bypass field-level security for speed","You want to avoid authentication entirely"],a:[0,1],e:"Salesforce recommends Hosted MCP when the client already speaks MCP, when you want per-user authentication so agents respect existing permissions, and when you want an admin-configurable, auditable integration. It never bypasses security or skips authentication."},
+{d:"H",q:"Which statement about Salesforce standard MCP servers is true?",o:["Salesforce preconfigures them around one product area; they’re off by default and their contents can’t be edited","Admins can add custom Apex tools to them","They’re turned on automatically in every org","They can be used only from Slack"],a:[0],e:"Standard servers expose a fixed set of tools from a single product area, such as SObject operations or Data 360 queries. An admin can enable them, but can’t change what’s in them. Custom tools go on custom servers."},
+{d:"H",q:"An admin wants an existing autolaunched Flow that logs meeting notes to be callable from Claude. What do they need?",o:["A custom MCP server that includes the Flow as a custom tool","A standard SObject MCP server","A Slack canvas","A different Salesforce edition"],a:[0],e:"Custom servers are the only way to surface custom tools: autolaunched Flows, Apex invocable actions, @AuraEnabled methods, Apex REST methods and API Catalog endpoints. Standard servers are immutable."},
+{d:"H",q:"In Salesforce’s buffet-and-plate analogy for MCP, what is the plate?",o:["A custom MCP server curated with the tools one persona needs","The full catalog of every MCP tool available","The OAuth token a user receives","A Slack channel"],a:[0],e:"Every available tool across Salesforce, ISVs and your own developers is the buffet. A custom MCP server is the plate an admin composes for a specific persona or workflow."},
+{d:"H",q:"Why does Salesforce recommend focused, persona-specific custom MCP servers rather than one server with every tool?",o:["AI clients pick the right tool less reliably once they see more than a few dozen tools","MCP has a hard limit of five tools per server","Custom servers are cheaper than standard servers","Standard servers expire after 30 days"],a:[0],e:"MCP clients have practical limits. Beyond a few dozen tools, an AI client struggles to choose the right one, so curated servers produce better agent behavior. There’s no five-tool limit or expiry."},
+{d:"H",q:"A reporting team needs broad read access to CRM records, Tableau Next analytics and Data 360, but must never change data. Which setup fits best?",o:["A custom MCP server that combines read-only SObject query tools, Tableau Next tools and a Data 360 SQL tool","The standard SObject server with every write tool turned on","A system administrator profile for each analyst","A code channel in Slack"],a:[0],e:"This mirrors Salesforce’s own “reporting server” example: combine soqlQuery from the SObject reads server with Tableau Next and Data 360 SQL tools, and leave out write operations."},
+{d:"H",q:"Where does an admin configure a custom MCP server, and is code needed?",o:["In Setup under Integration, Salesforce MCP Servers; configuring the server itself needs no code","Only through Apex written by a developer","In the Slack admin dashboard","Only inside Agentforce Vibes"],a:[0],e:"Custom servers are configured in Setup with no code. A tool backed by Apex obviously needs that Apex to exist, but assembling the server doesn’t. Custom server configurations can also move between sandbox and production with the Metadata API."},
+{d:"H",q:"Before any MCP client can connect to an org, which one-time setup items are needed?",o:["Register an External Client App to handle OAuth","Turn on PKCE and JWT-based access tokens","Create a public guest user for the AI client","Turn off field-level security for API users"],a:[0,1],e:"Org setup covers an External Client App for OAuth, the OAuth scopes MCP servers need, and security settings for PKCE and JWT-based tokens. Guest users and turning off FLS would weaken security, not enable MCP."},
+{d:"H",q:"How does an external (third-party) MCP server differ from Salesforce-hosted servers?",o:["It must be registered manually and appears as an external server in API Catalog","It’s preinstalled and turned on in every org","Only Agentforce Coworker can use it","It inherits Salesforce sharing automatically with no setup"],a:[0],e:"Salesforce groups servers as standard, product (such as Tableau Next MCP and MuleSoft MCP), external and custom. External servers need manual registration and show up under API Catalog."},
+{d:"H",q:"Tableau Next MCP and MuleSoft MCP are examples of which kind of Salesforce MCP server?",o:["Salesforce-hosted product MCP servers","Custom MCP servers","External MCP servers","Slack MCP servers"],a:[0],e:"Product MCP servers are Salesforce product-specific servers with their own URLs, available through prebuilt integrations in hosted MCP servers."},
+{d:"H",q:"An agent connected through Salesforce’s SObject MCP tools asks for a field the signed-in user can’t see because of field-level security. What happens?",o:["The field isn’t returned, because the tools respect field-level security and sharing","The field is returned, because MCP runs in system mode","The field is returned after a delay","The org admin gets an approval request"],a:[0],e:"SObject operations through Hosted MCP respect field-level security and sharing rules. Agents act with the authenticated user’s permissions, never above them."},
+{d:"H",q:"What is the business purpose of Metadata Grounding?",o:["It lets agents find and reuse your org’s existing objects, fields, flows and other metadata by meaning, so they work with how your company actually set up Salesforce","It translates Slack messages into other languages","It masks sensitive customer data in reports","It schedules data imports from spreadsheets"],a:[0],e:"Metadata Grounding lets an agent search org metadata in plain language when it doesn’t know an exact API name. That keeps agents grounded in your real configuration instead of guessing or creating duplicates."},
+{d:"H",q:"A coding agent used the Metadata Grounding MCP Server to find the right custom object. Now it needs to add a field. What’s true?",o:["Metadata Grounding is read-only, so the agent needs a tool that can change the org, such as the Salesforce MCP server or deployment tools","Metadata Grounding can create the field directly","The agent must ask Slackbot to add the field","Agents can’t ever add fields"],a:[0],e:"Metadata Grounding exposes read-only access to org metadata. To make changes, pair it with a server that can act, such as the Salesforce (formerly Headless 360) MCP server, or with your existing deployment tools."},
+{d:"H",q:"Which are prerequisites for the Metadata Grounding MCP Server?",o:["Data 360","Salesforce Catalog","A scratch org","Slack Enterprise Grid"],a:[0,1],e:"Metadata Grounding needs Data 360, API access and Salesforce Catalog. It isn’t available in scratch orgs or in Developer Edition orgs with namespaces, and Slack has nothing to do with it."},
+{d:"H",q:"Two users ask the same agent, through Metadata Grounding, to list permission sets and flows. Why might they get different results?",o:["The server returns only the metadata each authorized user is permitted to access","The results are random","Metadata Grounding caches results per agent, not per user","One of the users is on mobile"],a:[0],e:"Metadata Grounding returns metadata the authorized user can access, so results follow each person’s permissions."},
+{d:"H",q:"Why does Salesforce give third-party AI agents their own identity instead of letting them use the employee’s login?",o:["So agent actions can be told apart from human actions, and governed and audited separately","So agents can exceed the employee’s permissions when needed","So agents don’t need any authentication","So one agent login can be shared across the company"],a:[0],e:"When agents run under an employee’s login, you can’t distinguish human actions from agent actions or manage the agent’s access independently. Agent Identity fixes that without ever letting the agent exceed the person’s permissions."},
+{d:"H",q:"An external deal-prep agent is scoped to read Opportunities only. The rep using it can edit Opportunities. What can the agent do for that rep?",o:["Read Opportunities only, because the scope sets the agent’s access ceiling","Edit Opportunities, because the rep can","Nothing, because scopes block all access","Edit Opportunities outside business hours"],a:[0],e:"Scopes are guardrails that carve access down and set the maximum an agent can do, called the access ceiling. The agent gets whichever is narrower: its scope or the user’s own access."},
+{d:"H",q:"A rep has no access to Cases. Their registered agent’s scope includes Cases. What can the agent do with Cases for this rep?",o:["Nothing, because an agent acting for a person never exceeds that person’s permissions","Read and edit all Cases","Read Cases only","Whatever the agent’s vendor allows"],a:[0],e:"Salesforce states that agents working on behalf of employees never exceed the permissions of the people they represent. A broad scope can’t add access the user doesn’t have."},
+{d:"H",q:"An admin tries to register an Agentforce agent in the Headless Toolkit App alongside a Claude-based assistant. What should they know?",o:["Agentforce agents are first-party and run under the Einstein Trust Layer, so they aren’t registered there; registration is for third-party agents","Every agent must be registered there, including Agentforce agents","Only Agentforce agents can be registered there","Registration is available only in Slack"],a:[0],e:"First-party agents like Agentforce run directly on the Salesforce Platform. Agent registration in the Headless Toolkit App covers third-party (external) agents that connect through MCP or APIs."},
+{d:"H",q:"When registering a third-party agent, which controls can an admin set?",o:["An accountable owner for the agent","Which users can launch the agent","The agent vendor’s pricing","The LLM’s training data"],a:[0,1],e:"Registration includes assigning an accountable owner and user access control (who can launch the agent), followed by scoped access and activity auditing. Vendor pricing and model training are outside Salesforce’s control."},
+{d:"H",q:"As of the December 2026 general availability, which Agent Identity scenario is supported through the Headless Toolkit?",o:["Third-party agents acting on behalf of an individual employee","Third-party agents acting on behalf of the whole organization","Only Agentforce agents","Only agents built in Slack"],a:[0],e:"Agent Identity and Scoped Access became generally available on December 8, 2026 for third-party agents working for an individual employee. Support for agents acting for the organization is expected in early 2027. Basic registration, identity, scoped access and observability come at no additional cost across editions."},
+
+/* ----- New in v2: HXL building blocks, Playground and action output ----- */
+{d:"H",nw:1,q:"Which set lists the building blocks that HXL uses to put a widget on a surface?",o:["Lightning types, components, widgets and channels","Profiles, roles, page layouts and record types","Flows, triggers, validation rules and queues","Reports, dashboards, list views and folders"],a:[0],e:"Lightning types define the data, components are the UI pieces, widgets compose those pieces into a full experience, and channels (surfaces) are where the widget appears."},
+{d:"H",nw:1,q:"In HXL, what role do Lightning types play?",o:["They’re blueprints for the data a widget shows and how that data should look across channels","They’re the buttons and tables you snap together to build an interface","They’re the MCP servers that deliver a widget to ChatGPT and Claude","They’re the JSON files that store a finished widget in the org"],a:[0],e:"Lightning types describe the data. Components and widgets handle the visual side, and MCP servers handle delivery to some surfaces."},
+{d:"H",nw:1,q:"Which value is an example of a complex Lightning type rather than a primitive one?",o:["An address with street, city, state and postal code","A currency amount on an opportunity","A percentage showing discount","A phone number for a contact"],a:[0],e:"Primitive types cover single basic values such as dates, currency, phone numbers and percentages. Complex types represent structured data such as a person or an address."},
+{d:"H",nw:1,q:"Where do Lightning types show up when you build an Agentforce action for an HXL widget?",o:["They define the inputs the action accepts and the outputs it returns","They define which users can launch the action from Slack","They define the LLM the action uses to write its reply","They define the order in which subagents receive requests"],a:[0],e:"Using Lightning types for action inputs and outputs keeps data handling consistent across every surface where the widget appears."},
+{d:"H",nw:1,q:"Salesforce compares HXL components to toy bricks. What does that comparison mean?",o:["Each component is a prebuilt UI piece with one purpose that you combine with others into a larger interface","Each component is a full app that runs on its own in a single channel","Each component is a data definition that sets the fields an action returns","Each component is a security rule that limits what a widget can show"],a:[0],e:"Components such as buttons, tables and text fields are the building pieces. HXL’s library renders them natively, so a button looks like a native button on each surface."},
+{d:"H",nw:1,q:"How does defining an HXL widget differ from building a Lightning Web Component?",o:["You describe the widget declaratively in JSON once, and HXL handles how it renders on each surface","You write a separate JavaScript implementation of the widget for every surface it supports","You build the widget in Visualforce and HXL converts it to JSON for each channel","You record the widget as a Flow screen and publish it to every surface by hand"],a:[0],e:"Widgets say what the UI should be. HXL abstracts away the surface-specific implementation, which LWC would require you to handle in framework-specific code."},
+{d:"H",nw:1,q:"Which HXL surfaces use custom MCP servers to render widgets? Choose 3.",o:["Slackbot","ChatGPT","Claude Desktop","Agentforce Employee Agents in Lightning Experience"],a:[0,1,2],e:"Slackbot, ChatGPT and Claude Desktop render widgets through custom MCP servers. Agentforce Employee Agents in Lightning Experience is Salesforce’s own surface."},
+{d:"H",nw:1,q:"Which three pages make up the HXL Playground?",o:["Components, Widgets and Tutorials","Setup, Deploy and Monitor","Types, Actions and Agents","Editor, Preview and Publish"],a:[0],e:"Components is the catalog, Widgets is the composition workspace, and Tutorials offers step-by-step lessons."},
+{d:"H",nw:1,q:"On the HXL Playground Components page, what does the Surface panel show?",o:["A live rendering of the component that you can toggle across Agentforce, Slackbot, ChatGPT and Claude Desktop","The JSON configuration of the component, which you can edit directly","A list of every org where the component is already deployed","The Apex class that supplies data to the component at runtime"],a:[0],e:"The Component Editor panel shows the JSON. The Surface panel shows the live preview and lets you switch between surfaces."},
+{d:"H",nw:1,q:"A developer builds several widgets under My Widgets in the HXL Playground, then opens the Playground on a different laptop. What should they expect?",o:["The widgets aren’t there, because My Widgets saves to the first browser’s local storage","The widgets are there, because My Widgets syncs to their Trailhead account","The widgets are there, because they were deployed to the connected org","The widgets aren’t there, because they were never saved by hand"],a:[0],e:"Widgets save automatically to the browser’s local storage, so they persist between visits on the same device but don’t follow you to another one."},
+{d:"H",nw:1,q:"When you click New widget in the HXL Playground, which starting points can you choose? Choose 2.",o:["A ready-made template from the template library","A blank widget that you build component by component","A widget imported from a Visualforce page","A widget copied from another user’s My Widgets"],a:[0,1],e:"New widget offers a template or a blank widget. The Examples section also shows prebuilt widgets you can learn from."},
+{d:"H",nw:1,q:"You finished a widget in the HXL Playground and want it in your Salesforce DX project. Where does its JSON go?",o:["force-app/main/default/uiWidgets/<widgetName>/<widgetName>.json","force-app/main/default/lwc/<widgetName>/<widgetName>.json","force-app/main/default/staticresources/<widgetName>.json","force-app/main/default/aura/<widgetName>/<widgetName>.json"],a:[0],e:"Copy the JSON from the Playground editor and paste it into the widget bundle’s composition file in the uiWidgets folder."},
+{d:"H",nw:1,q:"A developer describes a support ticket form widget in plain English to Agentforce Vibes. What does Vibes generate? Choose 2.",o:["The widget JSON","The custom Lightning type definition","A Slack app manifest","A Visualforce page"],a:[0,1],e:"Vibes generates the widget JSON and custom Lightning type, and it can also generate Apex classes. You refine with follow-up prompts and deploy when ready."},
+{d:"H",nw:1,q:"Besides the HXL Playground, how can you create HXL widgets directly in your org? Choose 2.",o:["Widget Builder (Beta)","Vibe coding with HXL skills","Salesforce Classic page layouts","Process Builder"],a:[0,1],e:"The Playground is for exploring and composing. Widget Builder (Beta) and vibe coding with HXL skills create widgets in the org itself."},
+{d:"H",nw:1,q:"An Agentforce action returns structured output, but users see it in a plain standard format instead of the HXL widget. What’s the likely fix?",o:["Select the widget’s custom Lightning type when configuring the action","Rewrite the action so it returns the widget’s JSON as text","Assign the widget to users through a permission set","Republish the widget from the HXL Playground to the agent"],a:[0],e:"Agentforce uses a standard format by default. Selecting the widget’s CLT in the action configuration lets the CLT’s renderer display the output in the widget."},
+{d:"H",nw:1,q:"Which condition must be true for an HXL widget to appear in an Agentforce Employee Agent conversation?",o:["The relevant Agentforce action must be available to the appropriate subagent","The user must open the HXL Playground before starting the conversation","The widget must be deployed to Slackbot before it can render in Lightning","The subagent must be rebuilt each time the widget’s JSON changes"],a:[0],e:"Agentforce routes a request to a subagent, which invokes the action. If the action isn’t available to that subagent, the output never reaches the widget."},
+{d:"H",nw:1,q:"After you link an action to an HXL widget through its custom Lightning type, what happens to the action’s structured output?",o:["It stays the same; the CLT, renderer and widget only change how it’s presented","It’s replaced with widget JSON that the action now has to build itself","It’s split into separate outputs, one for each supported surface","It’s stored in the HXL Playground so the widget can read it later"],a:[0],e:"The action keeps returning the same structured output. Presentation is the job of the CLT, its renderer and the widget."},
+{d:"H",nw:1,q:"Which sequence shows how an HXL widget ends up in an Agentforce Employee Agent conversation?",o:["Request routed to a subagent, action invoked, structured output returned, renderer maps output to widget, widget shown","Widget receives the request, creates a subagent, invokes an action, then shows the output","Action creates a new widget, connects it to a subagent, then sends the request onward","Playground selects a widget, assigns it to the request, then invokes the subagent"],a:[0],e:"The request goes to a subagent, the subagent invokes the action, the action returns structured output, and the CLT’s renderer maps that output to widget attributes before Agentforce displays it."},
+{d:"H",nw:1,q:"What does Salesforce mean by “build it once, use it everywhere” for HXL widgets?",o:["A widget built for one channel can render on any other supported channel, including future ones","A widget has to be rebuilt for each channel, but its data stays the same","A widget can be deployed to only one org, but any user there can see it","A widget is built in one language and translated automatically for each user"],a:[0],e:"Because HXL translates one declarative definition into native payloads for each surface, the same widget works across channels without being rewritten."},
+
+/* ===== AI Skills ===== */
+{d:"K",q:"What is an AI skill in the Salesforce ecosystem?",o:["A reusable package of instructions, examples and grounding content that teaches an AI agent how to do a specific task","A user permission that unlocks AI features","A Salesforce certification badge","A dashboard that shows AI usage"],a:[0],e:"Skills give an agent context, recommended patterns and error-handling guidance for a specific job, such as building an Apex service or deploying metadata, so you don’t have to re-explain it every session."},
+{d:"K",q:"In Agentforce Vibes, how do skills differ from rules?",o:["Rules are always active; skills load only when they’re relevant to the request","Skills are always active; rules load on demand","They behave identically","Only Salesforce can write rules"],a:[0],e:"Rules apply all the time. Skills are modular packages that activate on demand when the request matches what the skill describes."},
+{d:"K",q:"In what order does Agentforce Vibes load a skill?",o:["Name and description at startup, the full SKILL.md when triggered, then bundled resources as needed","Everything at startup","Resources first, then the description","Only when a user types the skill’s file path"],a:[0],e:"Skills use progressive loading: metadata (name and description) first, full instructions when a request matches, and files in references/, assets/ or scripts/ only when needed."},
+{d:"K",q:"Why do skills use progressive loading?",o:["To save the agent’s context by loading full instructions only when a task matches","To hide skills from admins","To make skills run faster on mobile","Because skills are encrypted"],a:[0],e:"Loading only names and descriptions up front keeps the context window free. The full body loads only when it’s needed."},
+{d:"K",q:"Which part of a skill decides whether the agent activates it for a request?",o:["Its description","Its file size","Its creation date","The color of its icon"],a:[0],e:"The agent matches your request against skill descriptions. If one matches, it loads that skill’s full instructions. That’s why description quality matters so much."},
+{d:"K",q:"Which practices help a skill’s description trigger reliably?",o:["Use action verbs","Use the phrases your team actually says","Paste the full instructions into the description","Keep it vague so it matches everything"],a:[0,1],e:"Salesforce advises writing descriptions with action verbs and your team’s real phrasing. Full instructions belong in the body, and vague descriptions trigger at the wrong times."},
+{d:"K",q:"A skill’s instructions have grown to include a 40-page style reference. What does Salesforce recommend?",o:["Keep the instructions concise and move the large reference material into a references/ subfolder","Move everything into the description","Split it into 40 separate skills","Turn it into a rule so it’s always loaded"],a:[0],e:"Concise instructions plus bundled reference files fit progressive loading: the agent pulls the big reference only when it needs it. A rule would load it on every request."},
+{d:"K",q:"A developer wrote a skill that encodes the team’s trigger handler pattern. How do they make sure the whole team gets it in Agentforce Vibes?",o:["Create it with Project scope, stored in .vibes/skills/, and commit it to version control","Email the SKILL.md to each teammate","Post it in a Slack channel","Ask Salesforce to add it as a built-in skill"],a:[0],e:"Project-scoped skills live in the workspace under .vibes/skills/. Committing them to version control shares them with everyone on the project."},
+{d:"K",q:"A project skill and a built-in Salesforce skill both match a request in Agentforce Vibes. Which takes priority?",o:["The Salesforce skill","The project skill","Whichever was created most recently","Neither runs"],a:[0],e:"Salesforce’s docs say built-in Salesforce skills take priority over project skills when both match. Write project skill descriptions so they’re specific to your own patterns."},
+{d:"K",q:"When you create a skill in Agentforce Vibes, which file holds it?",o:["SKILL.md","package.xml","manifest.json","sfdx-project.json"],a:[0],e:"Adding a skill (kebab-case name, scope, description and content) creates a SKILL.md file. package.xml is a Metadata API manifest, and sfdx-project.json configures a DX project."},
+{d:"K",q:"Which built-in Salesforce skill helps generate an Apex class and tests that respect governor limits?",o:["platform-apex-generate","experience-lwc-generate","automation-flow-generate","agentforce-observe"],a:[0],e:"platform-apex-generate handles Apex classes and tests with governor-limit awareness. The others scaffold Lightning Web Components, design flows, and trace agent sessions."},
+{d:"K",q:"How does a plugin differ from a single skill?",o:["A plugin bundles related skills, MCP servers and tools so an AI coding tool can pick them all up in one step","A plugin is a skill with a longer description","A plugin runs only in Slack","A plugin removes the need for MCP"],a:[0],e:"Plugins package capabilities together. The Salesforce Development plugin for Claude Code, for example, bundles AI skills, MCP servers, agents, hooks and commands."},
+{d:"K",q:"A new Agentforce Vibes user asks how to install Salesforce’s AI skills. What’s the answer?",o:["There’s nothing to install; Agentforce Vibes installs and updates them automatically","Run a separate CLI command for each skill","Download them from AppExchange","Request them from Salesforce Support"],a:[0],e:"Agentforce Vibes installs and updates AI skills automatically. Other AI coding clients install them through the Salesforce Development plugin or the public sf-skills library."},
+{d:"K",q:"How does a Claude Code user get Salesforce’s AI skills along with guided workflows and integrated tools?",o:["Install the Salesforce Development plugin from the Claude Plugin Marketplace","Copy skills from Slack canvases","Turn them on in Salesforce Setup","They aren’t available outside Agentforce Vibes"],a:[0],e:"The Salesforce Development plugin is the path for Claude Code. Other compatible clients can install the public sf-skills library directly, which shows that skills travel across AI tools."},
+{d:"K",q:"What does Salesforce check before it distributes a skill?",o:["Accuracy, expected results and consistent organization","Spelling only","The author’s certification level","Nothing; skills go out without review"],a:[0],e:"Salesforce reviews each skill for accuracy, expected results and consistent organization before distribution."},
+{d:"K",q:"Which prompt is most likely to activate the right skill?",o:["Generate a record-triggered flow for Opportunity","Do the thing from last week","Use skill folder /skills/v2/flow-old","Help"],a:[0],e:"Name the action, domain, object and outcome. Because skills change, focus on the task rather than a specific skill name or path."},
+{d:"K",q:"Why should teams avoid hard-coding specific skill names and file paths into their processes?",o:["Skills change often and don’t carry the backward-compatibility guarantees of platform APIs","Skill names are confidential","Skills last only one session","Paths are case-sensitive in Slack"],a:[0],e:"Skill names, paths and structure can change or be removed. The sf-skills repository is the source of truth for what currently exists."},
+{d:"K",q:"A team wants its custom trigger handler pattern applied only when someone asks the agent to create or change a trigger, not on every request. What should they create?",o:["A skill whose description mentions creating and changing triggers","A rule","A permission set","A new MCP server"],a:[0],e:"Skills activate on demand when a request matches their description, which is exactly this case. A rule would apply to every request."},
+{d:"K",q:"In the Headless Toolkit, how do skills, MCP servers and the CLI divide the work for a coding agent?",o:["Skills teach the agent how to do Salesforce tasks, MCP servers give it org context and actions, and the CLI tests and deploys","Skills deploy code, MCP writes documentation and the CLI chats with users","All three do the same job","Skills replace MCP and the CLI"],a:[0],e:"Salesforce frames it as: skills carry the patterns and guardrails, hosted MCP servers give just the org context and actions needed, and the Salesforce CLI tests, validates and deploys changes."},
+{d:"K",q:"Which skill helps a coding agent choose between Metadata Grounding, SOQL and the Salesforce CLI when discovering metadata?",o:["platform-metadata-discovery-get","platform-metadata-grounding-get","platform-metadata-deploy","agentforce-test"],a:[0],e:"platform-metadata-discovery-get helps the agent pick the right discovery method. platform-metadata-grounding-get teaches it how to use Metadata Grounding once that’s the choice."},
+{d:"K",q:"The Salesforce MCP Server, which replaces the Headless 360 MCP Server beta, keeps its tool list small. How does it still cover so much of Salesforce?",o:["Its small set of tools is backed by a library of nearly 1,700 Salesforce skills","It loads every API as a separate tool","It forwards requests to Slackbot","It covers only Sales Cloud"],a:[0],e:"Pairing a few tools with a large skills library avoids the too-many-tools problem while still giving agents broad Salesforce know-how."},
+{d:"K",q:"Which statement about where AI skills apply is accurate?",o:["Skills support agent workflows across the Headless Toolkit, Slack, Agentforce Coworker and Agentforce Vibes, and Salesforce’s skills library installs in several AI coding clients","Skills work only inside Agentforce Vibes","Skills work only in Slack","Skills can’t be shared between people"],a:[0],e:"The exam guide calls out skills across the Headless Toolkit, Slack, Agentforce Coworker and Agentforce Vibes. The sf-skills library also installs in Claude Code, Codex and other compatible clients."},
+{d:"K",q:"Which description is the strongest start for an effective skill?",o:["Creates Apex trigger handlers using our team’s handler-class pattern when someone asks to add or change a trigger","Helpful stuff for development","Everything about Salesforce","Version 3 final FINAL"],a:[0],e:"Effective skills are focused on one task, start with an action verb and name the situations that should trigger them. Vague or catch-all descriptions misfire."},
+{d:"K",q:"An admin wants to analyze how often Agentforce Coworker ran skills and handed work to other agents. Where is that data?",o:["In the Agentforce Coworker data model objects in Data 360","In Slack huddle notes","In Salesforce CLI logs on each laptop","It isn’t recorded"],a:[0],e:"Coworker stores its data, including skill runs and agent hand-offs, in Data 360 data model objects that admins can query or report on."},
+
+/* ----- New in v2: Marketing Cloud Next skills ----- */
+{d:"K",nw:1,q:"In Marketing Cloud Next, what is a marketing skill?",o:["A ready-made capability an agent uses to complete a specific marketing task, working with your existing data and records","A certification badge a marketer earns after finishing a campaign","A permission set that unlocks email sends for a marketing user","A dashboard template that reports on campaign performance"],a:[0],e:"Skills work with the same data and records you already use, so anything a skill creates appears in the platform like your own work."},
+{d:"K",nw:1,q:"What must be in place before a team can use Marketing Cloud Next skills?",o:["The AIforce packages must be installed","A custom MCP server must be built for each skill","An HXL widget must be deployed for each skill","A separate license must be bought for each skill"],a:[0],e:"All the marketing skills come in the AIforce packages, which need to be installed first."},
+{d:"K",nw:1,q:"A marketer wants to see which campaigns are already scheduled next month and where the open windows are. Which skill fits?",o:["campaign-calendar","campaign-plan","marketing-daily","campaign-performance"],a:[0],e:"campaign-calendar shows scheduled campaigns and the gaps between them, which is how Isabelle found a slot for the jacket campaign."},
+{d:"K",nw:1,q:"Which skill gives a marketer a quick check-in on their overall marketing activity?",o:["marketing-daily","campaign-pulse","campaign-calendar","content-validate"],a:[0],e:"marketing-daily is in the See and plan group. campaign-pulse checks the health of one running campaign."},
+{d:"K",nw:1,q:"Isabelle asks for a segment of customers who bought hiking gear in the past year and opened an NTO email in the past 90 days. What does segment-build do?",o:["Finds a segment that matches, or builds one if none exists","Always builds a brand-new segment, even if one already matches","Drafts an email to the customers who match the criteria","Schedules the campaign for the open spot on the calendar"],a:[0],e:"segment-build looks for a matching segment first and creates one only when it doesn’t exist."},
+{d:"K",nw:1,q:"Which skills does Isabelle use in the Planning stage? Choose 2.",o:["segment-build","campaign-plan","campaign-calendar","content-draft"],a:[0,1],e:"Planning means defining the audience with segment-build and setting the goal, audience and timing with campaign-plan. campaign-calendar belongs to Ideation."},
+{d:"K",nw:1,q:"What does campaign-plan set for a campaign?",o:["The campaign logistics, including the goal, the audience and the timing","The email copy, subject line and product photos","The bounce and complaint thresholds for monitoring","The flow that moves customers through each step"],a:[0],e:"campaign-plan turns the chosen segment and calendar slot into a plan. Content and flows come from other skills."},
+{d:"K",nw:1,q:"Which skill creates insights calculated from your marketing data?",o:["calculated-insight-build","actionable-list-build","marketing-object-build","campaign-performance"],a:[0],e:"calculated-insight-build is in the Build audiences and data group, alongside segment-build and actionable-list-build."},
+{d:"K",nw:1,q:"Isabelle needs existing product photos and approved descriptions for the new jacket. Which skill finds them?",o:["content-source","content-draft","content-personalize","content-validate"],a:[0],e:"content-source finds assets that fit a campaign. content-draft writes new content, such as a sample email."},
+{d:"K",nw:1,q:"Before finalizing, Isabelle asks the agent to check her assets. Which skill runs?",o:["content-validate","content-source","campaign-pulse","marketing-object-build"],a:[0],e:"content-validate checks assets before you build. campaign-pulse checks a campaign that is already running."},
+{d:"K",nw:1,q:"Which skill designs the flow that moves customers through a campaign?",o:["marketing-flow-build","agentic-campaign-build","actionable-list-build","campaign-plan"],a:[0],e:"marketing-flow-build is in the Build and connect group. agentic-campaign-build builds a whole campaign from a single request."},
+{d:"K",nw:1,q:"A marketer wants to describe an entire campaign in one request instead of working step by step. Which skill fits, and what still happens?",o:["agentic-campaign-build; the agent handles most steps, and the marketer still reviews and launches in the UI","agentic-campaign-build; the agent handles every step and launches the campaign on its own","campaign-plan; the agent writes the plan, and an admin launches it after approval","marketing-daily; the agent builds the campaign overnight and sends a summary"],a:[0],e:"agentic-campaign-build speeds things up, but launch always stays with the person, in the UI."},
+{d:"K",nw:1,q:"The day after launch, Isabelle asks how her jacket campaign is doing. Which skill reports bounces, complaints and send failures?",o:["campaign-pulse","campaign-performance","marketing-daily","content-validate"],a:[0],e:"campaign-pulse checks a running campaign’s health and can give steps to fix problems such as bounced emails. campaign-performance explores how a campaign performed."},
+{d:"K",nw:1,q:"Isabelle sees that a group of emails bounced and asks how to fix them. What does the agent do?",o:["Gives her steps to resolve the problem and get the campaign back on track","Cancels the campaign and builds a new one with a fresh segment","Removes every bounced contact from the org automatically","Opens a support case with Salesforce for each bounced email"],a:[0],e:"The agent reports the issue and provides resolution steps. The marketer stays in charge of what changes."},
+{d:"K",nw:1,q:"A campaign was built entirely with marketing skills. How does it look in Marketing Cloud Next?",o:["Like any other campaign, because skills use the same records and capabilities","As a separate AI campaign type that only agents can edit","As a draft that must be rebuilt by hand before it can run","As a read-only record locked to the agent that created it"],a:[0],e:"Skills work with the same records you already use, so the result looks exactly like a campaign you built yourself."},
+{d:"K",nw:1,q:"Which statement describes the split of work between marketing skills and the marketer?",o:["Skills handle repeatable work, while the marketer chooses the audience, approves content and launches","Skills make every decision, while the marketer only reviews the final report","The marketer does all the work, while skills only check spelling","An admin runs the skills, while the marketer only approves the budget"],a:[0],e:"Keeping decisions and the launch with the person keeps them accountable for every campaign that goes out."},
+{d:"K",nw:1,q:"Isabelle types, “Show me the campaign calendar for next month,” without naming a skill. How does the agent pick the right one?",o:["It chooses the right skill from the context of her request","It asks her to choose a skill from a list first","It uses whichever skill an admin assigned ahead of time","It runs every installed skill and keeps the best result"],a:[0],e:"Users don’t need to know skill names. The agent matches the request to the right skill on its own."},
+
+/* ===== Slack ===== */
+{d:"S",q:"An admin installs a project-management app that includes an MCP server so people can ask Slackbot to create tasks in it. What role is Slackbot playing?",o:["MCP client","MCP server","Identity provider","Data warehouse"],a:[0],e:"An MCP client connects to one or more MCP servers. Set up as a client, Slackbot can access information and take actions in connected apps for your members."},
+{d:"S",q:"A team wants Claude to search their Slack messages and post replies on their behalf. Which component makes this possible?",o:["The Slack MCP server","Slackbot acting as an MCP client","A code channel","Huddle notes"],a:[0],e:"The Slack MCP server lets third-party AI agents such as Claude securely search messages, files, members and channels, read history, send messages and create canvases. Slackbot-as-client is the opposite direction: Slackbot reaching into other apps."},
+{d:"S",q:"After an app with an MCP server is installed in a workspace, who can use it through Slackbot?",o:["Anyone with access to Slackbot, just by starting a conversation","Only the admin who installed it","Only people who write code","Only guest users"],a:[0],e:"Once installed in the workspace or Enterprise organization, the app is available to anyone with Slackbot access through ordinary conversation."},
+{d:"S",q:"What determines which actions Slackbot can take in a connected app?",o:["The tools the app’s developer built into its MCP server, usually read tools and write tools","Anything the app’s web interface allows","The user’s Slack status","The workspace’s time zone"],a:[0],e:"Developers decide which tools their MCP server offers. Typically there are read tools for searching and write tools for creating or updating content."},
+{d:"S",q:"Slackbot needs to run a custom Apex action from the company’s Salesforce org. What’s the cleanest route?",o:["Connect Slackbot to a custom Salesforce-hosted MCP server that exposes the action as a tool","Paste the Apex code into a Slack message","Export the data to a CSV each day","Give Slackbot an admin password"],a:[0],e:"Slackbot connects to Salesforce natively or through Salesforce-hosted and third-party MCP servers. Custom Apex actions are exposed as tools on a custom server, with OAuth and the user’s permissions intact."},
+{d:"S",q:"A legal team asks whether Slack uses their messages to train large language models. What does Slack state?",o:["Customer data isn’t used to train LLMs, and LLM providers don’t get access to it","Messages are used to train public models","Only DMs are used for training","Training happens unless each user opts out"],a:[0],e:"Slack says customer data such as messages and files is never used to train LLMs, and the models run inside Slack’s own cloud environment so providers can’t see the data."},
+{d:"S",q:"A user asks Slack AI for a search answer about a project that was discussed in a private channel they aren’t in. What happens?",o:["The answer won’t use that channel, because AI uses only content the user can access at the time of the request","The answer includes it, marked confidential","The channel owner gets an approval request","Admins receive a copy of the question"],a:[0],e:"Slack AI works with content the requesting member can already see. AI search answers only include results that person could find in a standard search."},
+{d:"S",q:"How can an organization control what Slack AI can access?",o:["Admins can turn AI features on or off","Admins can exclude content so it isn’t used for AI summaries, search answers or Slackbot","Users can grant AI access to channels they aren’t in","Guests can override admin settings"],a:[0,1],e:"Workspace and org admins can switch AI features on or off, and excluded content isn’t used for AI summarization, search, recommendations or Slackbot. Users can’t extend AI beyond their own access."},
+{d:"S",q:"You missed a huddle and need the key takeaways and action items. Which Slack AI feature helps most?",o:["Huddle notes, saved as a canvas","Channel recaps","Translations","Workflow Builder"],a:[0],e:"Huddle notes capture key points, action items and a transcript, then post them as a canvas in the huddle thread."},
+{d:"S",q:"A manager follows ten low-priority channels and wants one digest of highlights each morning. Which feature fits?",o:["Daily recaps","Huddle notes","Code channels","The Real-time Search API"],a:[0],e:"Recaps deliver a daily digest of highlights from channels you choose, which suits topics that don’t need immediate attention."},
+{d:"S",q:"You come back from vacation to a 200-message thread. What’s the fastest way to catch up in Slack?",o:["Ask Slack AI for a thread summary","Start a huddle","Open a code channel","Export the thread"],a:[0],e:"Conversation summaries work for channels, DMs and threads, so you get the gist without reading every message."},
+{d:"S",q:"A colleague shares a long PDF contract in a channel. Which Slack AI capability gives you the gist without opening it?",o:["File summaries","Huddle notes","Daily recaps","Block Kit"],a:[0],e:"Slack AI can summarize files such as .pdf, .docx, .pptx and .xlsx. Block Kit is a UI framework for apps, not an AI feature."},
+{d:"S",q:"What is Slack Code?",o:["A way for teams and AI agents to write, review and ship software together in dedicated code channels","A Slack theme for developers","A bot that formats code snippets","Slack’s API rate-limit dashboard"],a:[0],e:"Slack Code brings agentic software development out of private tabs and into code channels, where people and agents build together in the open."},
+{d:"S",q:"What can a team do inside a code channel?",o:["Review code diffs and live previews of the agent’s work","Review, approve and merge pull requests","Change Salesforce sharing rules","Run payroll"],a:[0,1],e:"Code channels show diffs and live previews, and Slack Code covers the pull request lifecycle (review, comment, approve, merge) with CI checks visible in the channel, on desktop or mobile."},
+{d:"S",q:"A product manager who doesn’t write code joins a code channel. What can they do there?",o:["See what the agent is building, review previews and give feedback","Nothing, because code channels are read-only for non-developers","Only react with emoji","They can’t be added"],a:[0],e:"Slack says you don’t need to know how to code to work with agents in code channels. That’s a big part of the point: more of the team gets to shape what’s built."},
+{d:"S",q:"How are permissions handled for agents working in code channels?",o:["They follow Slack’s existing enterprise-grade security and permissions model","Agents receive workspace-owner rights","Security is switched off inside code channels","Each agent vendor sets its own rules for Slack data"],a:[0],e:"Code channels follow Slack’s security and permissions model, and agents inside them inherit it automatically."},
+{d:"S",q:"How is a code channel different from a regular channel?",o:["It’s a dedicated space for a specific task or project, built for agents’ output and review","It’s a private DM with one person","It can hold only files","It deletes messages after one hour"],a:[0],e:"Slack Code creates a channel for a specific task or project, designed to handle agents’ output at a scale that ordinary threads and channels weren’t built for."},
+{d:"S",q:"A company is building an internal AI app that needs to find relevant Slack conversations to answer employee questions. Which Slack API is designed for this?",o:["The Real-time Search API","The Discovery API for eDiscovery exports","Incoming webhooks","The user status API"],a:[0],e:"The Real-time Search API (formerly the Data Access API) gives AI apps secure, in-the-moment search over Slack data. The Discovery API is for compliance exports, and webhooks only post messages in."},
+{d:"S",q:"How does the Real-time Search API keep Slack data secure for custom AI apps?",o:["It searches on behalf of the authenticated user and returns only content that user can access","It lets apps retrieve data without storing customer information on external servers","It gives apps admin access to every private channel","It exports the full workspace history nightly"],a:[0,1],e:"RTS runs searches as the signed-in user, so permissions hold, and it’s built for real-time retrieval rather than copying Slack data to outside servers."},
+{d:"S",q:"A custom app wants to use the Real-time Search API from outside the Slack client to read private conversations. What does it need?",o:["A user token from each user, obtained through the OAuth flow","A bot token only","The workspace owner’s password","Nothing extra"],a:[0],e:"Fetching private conversation data, or using RTS outside the Slack client, requires a user token. Each user authorizes the app through OAuth."},
+{d:"S",q:"A small business owner tells Slackbot, “Log my call with Acme and move the deal to negotiation.” With Slack’s native CRM capabilities, what happens?",o:["Slackbot updates the deal and logs the call, and the records are stored in Salesforce underneath","Slackbot saves a note only in Slack","Slackbot emails the request to an admin","Nothing, because CRM updates need the Salesforce browser UI"],a:[0],e:"Slack’s native CRM lets people create and update records by talking to Slackbot. The data lives in Salesforce, so it’s real CRM data rather than a Slack-only note."},
+{d:"S",q:"When Slackbot updates a Salesforce record from Slack, which rules still apply?",o:["The user’s Salesforce permissions and the org’s validation rules","None, because Slack bypasses Salesforce","Only Slack channel permissions","Only the Slack workspace owner’s permissions"],a:[0],e:"Slack is the conversational interface, but data, permissions and business rules stay in Salesforce. Updates are governed by the user’s Salesforce access and the org’s rules."},
+{d:"S",q:"An account team wants a Slack channel tied to a specific Salesforce account so record details and conversation live side by side. What fits?",o:["A Salesforce channel linked to the record","A code channel","A huddle","A canvas on its own"],a:[0],e:"Salesforce channels connect CRM records such as accounts, opportunities and cases directly to Slack conversations, and they’re also embedded in the Salesforce UI."},
+
+/* ----- New in v2: Slack Playground connection ----- */
+{d:"S",nw:1,q:"A Trailhead check says it can’t find your user in the Salesforce org connected to Slack. The org connection is already active. What should you do?",o:["On the Users tab of the Salesforce organizations page in Slack, choose Add individually, select your user and grant access","Disconnect the org in Slack and request a brand-new connection","Create a new Trailhead Playground and connect that one instead","Add your Slack user as a contact record in the Salesforce org"],a:[0],e:"Activating the connection isn’t enough. Your Slack user also has to be granted access, from Tools & settings, Manage Salesforce organizations, Users tab, Add individually."},
+{d:"S",nw:1,q:"After a Slack workspace requests a connection to a Salesforce org, where does the Salesforce admin approve it?",o:["In Setup, on the Manage Slack Connection page","In the Slack Marketplace, under installed apps","In the HXL Playground, on the Widgets page","In Agentforce Coworker Insights"],a:[0],e:"The admin approves the pending request in Setup under Manage Slack Connection, then a Slack admin activates it from the Salesforce organizations page."},
+
+/* ===== Agentforce Coworker ===== */
+{d:"C",q:"What is Agentforce Coworker?",o:["An AI agent, powered by Data 360, that brings your work tools into one conversational interface for finding information and getting tasks done","A Slack theme","A Salesforce report type","A user license for contractors"],a:[0],e:"Coworker replaces juggling apps with one place to ask questions, synthesize answers across sources, act on records and hand work to specialized agents."},
+{d:"C",q:"An admin has just turned on Agentforce Coworker and connected nothing else. What does it search?",o:["Salesforce CRM","Every Google Drive in the company","The public web","Nothing until Data 360 is configured"],a:[0],e:"By default, Salesforce CRM is the only source. Slack, Data 360 objects and platforms such as Google Workspace and SharePoint are optional additions."},
+{d:"C",q:"Which sources can an admin connect so Coworker can search beyond CRM?",o:["Slack","Data 360 objects, including content from platforms such as Google Workspace and SharePoint","Employees’ personal text messages","Competitors’ private systems"],a:[0,1],e:"Admins can make Slack searchable and add Data 360 objects, which is how federated third-party content like Google Drive and SharePoint files reaches Coworker."},
+{d:"C",q:"A sales deck in a connected SharePoint site is edited. How quickly can Coworker pick up the change?",o:["Within about an hour, the incremental ingestion frequency","Instantly, with every keystroke","Once a month","Only after an admin re-creates the source"],a:[0],e:"Google Drive and SharePoint ingestion run incremental updates every hour, so changes appear on that cycle rather than instantly."},
+{d:"C",q:"A rep asks Coworker to change an opportunity’s close date. What does Coworker do before saving?",o:["Checks the rep’s permissions, identifies the fields, validates picklist values and proposes the change for review","Saves immediately with admin rights","Posts the request to a Slack channel for a vote","Refuses, because Coworker is read-only"],a:[0],e:"Coworker evaluates permissions, picks the fields to modify, validates picklist entries and presents the proposed create or update for the user to review."},
+{d:"C",q:"Which records can Agentforce Coworker currently create or update?",o:["Salesforce CRM records","Jira tickets","Google Docs","SharePoint files"],a:[0],e:"Coworker can search many sources, but for now it can update or create only Salesforce CRM records."},
+{d:"C",q:"A rep asks Coworker for coaching on handling pricing objections before a meeting. What happens?",o:["Coworker routes the request to a specialized agent, such as a Sales Coach agent","Coworker tells the rep to open a different app","Coworker creates a support case","Coworker emails the rep’s manager"],a:[0],e:"Automatic request routing makes Coworker a single entry point: it hands the request to the right Agentforce agent when a specialist fits better."},
+{d:"C",q:"Which governance capabilities does Agentforce Coworker include from day one?",o:["Source-level permissions","Dynamic data masking and automatic data classification","Sharing every answer with all users","Turning off audit trails for speed"],a:[0,1],e:"Coworker ships with permission-based access control, source-level permissions, automatic data classification and dynamic data masking."},
+{d:"C",q:"What happens when an admin turns on Agentforce Coworker?",o:["The rest of the infrastructure setup runs automatically","The admin must hand-build a Data 360 data model first","Every user gets access immediately","Slack is connected automatically"],a:[0],e:"Turning it on starts the remaining infrastructure setup automatically. Admins still assign user access, and connecting Slack is a separate, optional step."},
+{d:"C",q:"Which Agentforce Coworker setup step is optional?",o:["Connecting additional search data, such as Slack or Data 360","Turning on Agentforce Coworker","Giving users access","None of them; every step is optional"],a:[0],e:"Managing search data is marked optional because CRM works out of the box. Turning the feature on and assigning user access are required."},
+{d:"C",q:"Users want Coworker outside the browser. What can admins provide?",o:["Desktop and mobile standalone apps, turned on and assigned from setup","A browser extension only","Nothing, because Coworker is browser-only","A huddle bot"],a:[0],e:"Admins can turn on the standalone desktop and mobile apps, assign access, and have users install them."},
+{d:"C",q:"Which pricing models does Agentforce Coworker support?",o:["Seat-based licenses and usage-based credits","Per click and per page","An annual flat fee only","Free for everyone"],a:[0],e:"Seat-based pricing comes through Agentforce 1 Edition or Agentforce for Sales, Service and Industries. Usage-based pricing draws on Flex Credits, Einstein Requests or Data Services Credits."},
+{d:"C",q:"An org has Agentforce 1 Edition seats, but Coworker usage is drawing down Flex Credits. What’s the likely cause?",o:["Admins haven’t assigned the user-based AI permission, so users consume credits instead of using their seats","Seats never cover Coworker","Coworker always uses credits for CRM searches","The users are on mobile"],a:[0],e:"With seat-based licenses, admins must assign the user-based AI permission to each user. Without it, usage falls back to credits."},
+{d:"C",q:"How are guest, unauthenticated and portal users billed for Coworker?",o:["With usage-based pricing","With seat-based pricing","They aren’t billed","Through Slack"],a:[0],e:"Seat-based pricing applies only to authenticated users with eligible licenses. Everyone else is billed on usage."},
+{d:"C",q:"An org on seat-based pricing connects SharePoint through Data 360. What should it expect?",o:["Data 360 consumes credits to process and index that content","No cost, because seats cover everything","Coworker stops working for CRM","Slack charges per file"],a:[0],e:"Even with seats, connecting extra sources through Data 360 consumes credits for processing, semantic indexing and querying."},
+{d:"C",q:"An admin wants dashboards on Coworker adoption, usage and credit consumption. Where should they look?",o:["Agentforce Coworker Insights","Slack huddle notes","The HXL Playground","The Agentforce Vibes Toolkit tab"],a:[0],e:"Coworker Insights provides dashboards for adoption, usage and credit consumption."},
+{d:"C",q:"A compliance lead wants to see how the LLM responded to users in Coworker. Where is that available?",o:["Coworker responses can be reviewed in Data 360","In each user’s browser history","It isn’t stored","In Slack recaps"],a:[0],e:"Coworker’s audit trail lets admins review LLM responses in Data 360, alongside usage and adoption data they can query."},
+{d:"C",q:"Where does an admin monitor billed Flex Credit use for Coworker?",o:["Digital Wallet","Setup Audit Trail","Slack analytics","The Salesforce CLI"],a:[0],e:"Billed credit consumption for Coworker shows in Digital Wallet."},
+{d:"C",q:"A public-sector customer on Government Cloud Plus wants to use Coworker. What should they know?",o:["Coworker isn’t supported in Government Cloud Plus and shouldn’t be turned on there","It’s supported with no differences","It works only through Slack","It requires a companion org"],a:[0],e:"Salesforce explicitly says not to turn on Coworker in Government Cloud Plus orgs and to contact the account executive for details."},
+{d:"C",q:"A European customer asks where Coworker processes AI requests. Which capability addresses this?",o:["Geo-aware routing, which routes AI inference by geography","Dynamic data masking","Code channels","HXL widgets"],a:[0],e:"Geo-aware routing determines where requests are processed based on geography, which supports data residency conversations."},
+{d:"C",q:"A user wants to pick up yesterday’s Coworker conversation. What powers Coworker’s conversation history?",o:["Agent Memory, built on Data 360","Slack canvases","Browser cookies","Salesforce reports"],a:[0],e:"Salesforce says Agent Memory powers conversation history in Coworker, letting users revisit past conversations or start fresh."},
+{d:"C",q:"Salesforce’s Coworker use cases follow a three-step pattern. Which one?",o:["Discover, research, act","Import, transform, export","Plan, code, test","Draft, approve, archive"],a:[0],e:"Each use case starts by discovering what’s going on, digs into details, then acts, often by routing to a specialized agent or updating CRM."},
+{d:"C",q:"A sales exec asks Coworker to log a call from today’s meeting. Coworker finds the opportunity and event and proposes a new task. What happens next?",o:["The exec confirms, then Coworker logs it","Coworker logs it silently without showing anything","An admin must approve it","Coworker posts it to a public channel"],a:[0],e:"Coworker proposes record changes and the user confirms. It pulled context from Google Calendar, Slack and CRM to draft the update in the first place."}
+];
+
+NEW=Q.map((q,i)=>q.nw?i:-1).filter(i=>i>=0);
+
+/* ===== storage ===== */
+const SKEY="aiforce-practice-v1";
+let store={history:[]},canSave=true;
+try{const raw=localStorage.getItem(SKEY);if(raw){const p=JSON.parse(raw);if(p&&Array.isArray(p.history))store=p;}}catch(e){canSave=false}
+function save(){if(!canSave)return;try{localStorage.setItem(SKEY,JSON.stringify(store))}catch(e){canSave=false}}
+
+/* ===== helpers ===== */
+const $=s=>document.querySelector(s);
+const app=$("#app");
+const L="ABCDEFGH";
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function byDomain(d){return Q.map((q,i)=>i).filter(i=>Q[i].d===d)}
+function fmtTime(s){s=Math.max(0,Math.round(s));const m=Math.floor(s/60),r=s%60;return m+":"+String(r).padStart(2,"0")}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+const mark=`<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="var(--brand)"/><path d="M10 22.5c-2 0-3.5-1.5-3.5-3.4 0-1.8 1.3-3.2 3-3.4.4-2.6 2.6-4.6 5.3-4.6 1.9 0 3.6 1 4.5 2.6.5-.2 1-.3 1.6-.3 2.3 0 4.2 1.8 4.4 4.1 1.4.4 2.3 1.6 2.3 3.1 0 1.9-1.5 3.4-3.4 3.4H10z" fill="#fff"/><path d="M17.6 14.6l-2.8 4.3h2.3l-1 3.5 3.2-4.6h-2.3l.6-3.2z" fill="var(--brand)"/></svg>`;
+
+let S=null; // active session
+let timerId=null;
+
+function header(){
+  return `<header class="top"><div class="wrap">
+    <button class="mark" data-act="home" aria-label="Back to home">${mark}<span>AIforce Foundations<small>Practice exam by Anil Gandhi</small></span></button>
+    <span class="sp"></span>
+    <button class="ghost hide-sm" data-act="study">Browse all questions</button>
+  </div></header>`;
+}
+
+/* ===== home ===== */
+const prefs={count:20,domains:new Set(ORDER)};
+function renderHome(){
+  stopTimer();S=null;
+  const bank=ORDER.map(d=>({d,n:byDomain(d).length}));
+  const best=d=>{let b=null;store.history.forEach(h=>{const v=h.dom&&h.dom[d];if(v&&v.t){const p=Math.round(v.c/v.t*100);if(b===null||p>b)b=p}});return b};
+  const hist=store.history.slice(-8).reverse();
+  app.innerHTML=header()+`
+  <section class="band"><div class="wrap hero">
+    <div>
+      <h1>Salesforce Certified AIforce Foundations practice exam</h1>
+      <p class="byline">By Anil Gandhi, version 2</p>
+      <p>${Q.length} original scenario questions built from the official exam guide, the Trailhead trail and Salesforce’s developer docs. Every answer comes with an explanation. Version 2 adds ${NEW.length} questions on HXL, marketing skills and the Slack connection.</p>
+      <div class="cta">
+        <button class="btn btn-light" data-act="exam">Start a timed mock exam</button>
+        <button class="btn btn-line" data-act="practice-all">Practice with instant feedback</button>
+      </div>
+    </div>
+    <div class="facts" aria-label="Exam facts">
+      <div><b>40</b><span>scored questions</span></div>
+      <div><b>70</b><span>minutes</span></div>
+      <div><b>65%</b><span>to pass (26 correct)</span></div>
+      <div><b>W’27</b><span>release alignment</span></div>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <h2>Exam blueprint</h2>
+    <p class="lede">The bar is drawn to the real section weights. Select a section to drill it on its own.</p>
+    <div class="bp-bar" role="group" aria-label="Exam sections by weight">
+      ${ORDER.map(d=>`<button style="flex:${DOMAINS[d].w};background:${DOMAINS[d].color}" data-act="practice-d" data-d="${d}" aria-label="Practice ${DOMAINS[d].name}, ${DOMAINS[d].w}% of the exam"><b>${DOMAINS[d].w}%</b><span>${DOMAINS[d].name}</span></button>`).join("")}
+    </div>
+    <div class="doms">
+      ${bank.map(({d,n})=>{const b=best(d);return `<article class="dom" style="--dc:${DOMAINS[d].color}">
+        <h3>${DOMAINS[d].name}</h3>
+        <p>${DOMAINS[d].blurb}</p>
+        <div class="meta"><span><strong>${n}</strong> in bank</span><span>${b===null?"Not tried yet":"Best <strong>"+b+"%</strong>"}</span></div>
+        <button data-act="practice-d" data-d="${d}">Practice this section</button>
+      </article>`}).join("")}
+    </div>
+  </div></section>
+
+  <section class="section" style="padding-top:8px"><div class="wrap">
+    <h2>Choose how to study</h2>
+    <p class="lede">Mock exams feel like test day. Practice sets tell you right away whether you got it.</p>
+    <div class="modes">
+      <article class="mode feature">
+        <h3>Timed mock exam</h3>
+        <p>40 questions drawn to match the section weights (14 Headless Toolkit, 9 AI Skills, 9 Slack, 8 Coworker), a 70-minute clock, flagging, and a score with a section breakdown at the end.</p>
+        <div><button class="btn btn-primary" data-act="exam">Start mock exam</button></div>
+      </article>
+      <article class="mode">
+        <h3>Practice set</h3>
+        <p>Check each answer as you go. Pick the sections and how many questions.</p>
+        <span class="field-label">Sections</span>
+        <div class="seg" id="segD">${ORDER.map(d=>`<button data-d="${d}" aria-pressed="${prefs.domains.has(d)}">${d==="H"?"Headless":DOMAINS[d].name.replace("Agentforce ","")}</button>`).join("")}</div>
+        <span class="field-label">Questions</span>
+        <div class="seg" id="segN">${[10,20,40,"All"].map(n=>`<button data-n="${n}" aria-pressed="${String(prefs.count)===String(n)}">${n}</button>`).join("")}</div>
+        <div><button class="btn btn-quiet" data-act="practice-custom">Start practice</button></div>
+      </article>
+      <article class="mode">
+        <h3>New in version 2</h3>
+        <p>${NEW.length} questions added from the HXL units, the Marketing Cloud Next skills unit and the Slack Playground connection steps. Practice only these, with instant feedback.</p>
+        <div><button class="btn btn-quiet" data-act="practice-new">Practice the new questions</button></div>
+      </article>
+      <article class="mode">
+        <h3>Study list</h3>
+        <p>Every question with its answer and explanation. Filter by section or search for a term like “MCP” or “scope.”</p>
+        <div><button class="btn btn-quiet" data-act="study">Open study list</button></div>
+      </article>
+    </div>
+  </div></section>
+
+  <section class="section" style="padding-top:8px"><div class="wrap">
+    <h2>Your recent attempts</h2>
+    <p class="lede">Aim for 75% or better on a few timed mocks before you book.${canSave?" Scores stay in this browser.":" This browser isn’t saving scores, so history resets when you close the page."}</p>
+    ${hist.length?`<div class="scroll-x"><table class="hist"><thead><tr><th>Date</th><th>Mode</th><th>Score</th><th>Result</th></tr></thead><tbody>
+      ${hist.map(h=>`<tr><td>${new Date(h.at).toLocaleDateString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}</td><td>${esc(h.label)}</td><td>${h.c} / ${h.t} (${h.p}%)</td><td>${h.mode==="exam"?`<span class="tag ${h.p>=65?"pass":"fail"}">${h.p>=65?"Pass":"Below 65%"}</span>`:"Practice"}</td></tr>`).join("")}
+    </tbody></table></div>${hist.length?`<p style="margin-top:10px"><button class="ghost" data-act="clear">Clear history</button></p>`:""}`:`<div class="empty">No attempts yet. Start a mock exam or a practice set and your scores will show up here.</div>`}
+  </div></section>
+
+  <section class="section" style="padding-top:8px"><div class="wrap">
+    <h2>Sources used</h2>
+    <p class="lede">Questions are original and written from these materials. Confirm current details in the official exam guide before you book.</p>
+    <ul class="sources">
+      <li><a href="https://help.salesforce.com/s/articleView?id=005465418&type=1" target="_blank" rel="noopener">Salesforce Certified AIforce Foundations exam guide</a></li>
+      <li><a href="https://trailhead.salesforce.com/content/learn/trails/prepare-for-your-salesforce-certified-aiforce-foundations-certification" target="_blank" rel="noopener">Trailhead: Prepare for Your AIforce Foundations Certification</a></li>
+      <li><a href="https://developer.salesforce.com/docs/platform/hxl/guide" target="_blank" rel="noopener">Headless Experience Layer developer guide</a></li>
+      <li><a href="https://developer.salesforce.com/docs/platform/hxl/guide/agentforce-action-output.html" target="_blank" rel="noopener">Use HXL widgets as Agentforce action output</a></li>
+      <li><a href="https://www.headlessexperiencelayer.com" target="_blank" rel="noopener">HXL Playground</a></li>
+      <li><a href="https://www.salesforce.com/blog/marketing-mcp-server/" target="_blank" rel="noopener">What the MCP Server means for your marketing</a></li>
+      <li><a href="https://trailhead.salesforce.com/content/learn/modules/headless-tools-and-functionality" target="_blank" rel="noopener">Trailhead: Headless Tools, MCP, APIs, CLIs and Agent Skills</a></li>
+      <li><a href="https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/hosted-mcp-servers-overview.html" target="_blank" rel="noopener">Salesforce Hosted MCP Servers</a></li>
+      <li><a href="https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/custom-servers.html" target="_blank" rel="noopener">Custom MCP Servers</a></li>
+      <li><a href="https://developer.salesforce.com/docs/platform/headless-get-started/guide/headless-toolkit-core-concepts.html" target="_blank" rel="noopener">Headless Toolkit core concepts</a></li>
+      <li><a href="https://www.salesforce.com/news/stories/agent-identity-business-context/" target="_blank" rel="noopener">Agent Identity and Agent Memory announcement</a></li>
+      <li><a href="https://developer.salesforce.com/docs/data/agentforce-coworker/guide/agentforce-coworker-a-home.html" target="_blank" rel="noopener">Agentforce Coworker guide</a></li>
+      <li><a href="https://developer.salesforce.com/docs/platform/agentforcevibes/guide/afv-skills.html" target="_blank" rel="noopener">Skills in Agentforce Vibes</a></li>
+      <li><a href="https://developer.salesforce.com/docs/platform/salesforce-skills-plugins/guide/overview.html" target="_blank" rel="noopener">Use AI Skills for Salesforce Development</a></li>
+      <li><a href="https://slack.com/trust/ai-principles" target="_blank" rel="noopener">Slack AI principles</a></li>
+      <li><a href="https://slack.com/features/code-channels" target="_blank" rel="noopener">Slack Code and code channels</a></li>
+      <li><a href="https://docs.slack.dev/apis/web-api/real-time-search-api" target="_blank" rel="noopener">Slack Real-time Search API</a></li>
+    </ul>
+  </div></section>
+  <footer><div class="wrap">Practice exam by Anil Gandhi. Independent study aid, not affiliated with or endorsed by Salesforce. These are not real exam questions.</div></footer>`;
+  window.scrollTo(0,0);
+}
+
+/* ===== sessions ===== */
+function makeItems(idxs){return idxs.map(qi=>({qi,order:shuffle(Q[qi].o.map((_,i)=>i))}))}
+function startExam(){
+  let idxs=[];ORDER.forEach(d=>{idxs=idxs.concat(shuffle(byDomain(d)).slice(0,DOMAINS[d].exam))});
+  idxs=shuffle(idxs);
+  S={mode:"exam",label:"Mock exam",items:makeItems(idxs),ans:{},checked:{},flags:new Set(),cur:0,start:Date.now(),endAt:Date.now()+70*60*1000,confirm:false};
+  startTimer();renderQuiz();
+}
+function startPracticeNew(){
+  S={mode:"practice",label:"New in version 2",newOnly:true,items:makeItems(shuffle(NEW)),ans:{},checked:{},flags:new Set(),cur:0,start:Date.now(),confirm:false};
+  renderQuiz();
+}
+function startPractice(domains,count,label){
+  let pool=[];domains.forEach(d=>pool=pool.concat(byDomain(d)));pool=shuffle(pool);
+  if(count!=="All")pool=pool.slice(0,Number(count));
+  S={mode:"practice",label,items:makeItems(pool),ans:{},checked:{},flags:new Set(),cur:0,start:Date.now(),confirm:false};
+  renderQuiz();
+}
+function startTimer(){stopTimer();timerId=setInterval(()=>{if(!S||S.mode!=="exam"||S.done)return stopTimer();const left=(S.endAt-Date.now())/1000;const t=$("#timer");if(t){t.textContent=fmtTime(left);t.classList.toggle("low",left<300)}if(left<=0){stopTimer();finish(true)}},1000)}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null}}
+
+function isCorrect(i){const it=S.items[i],sel=S.ans[i];if(!sel||!sel.length)return false;const a=Q[it.qi].a;return sel.length===a.length&&a.every(x=>sel.includes(x))}
+function statusOf(i){if(S.mode==="practice"&&S.checked[i])return isCorrect(i)?"ok":"bad";return S.ans[i]&&S.ans[i].length?"ans":""}
+
+/* ===== quiz ===== */
+function renderQuiz(){
+  const i=S.cur,it=S.items[i],q=Q[it.qi],D=DOMAINS[q.d],multi=q.a.length>1;
+  const sel=S.ans[i]||[],checked=S.mode==="practice"&&S.checked[i];
+  const total=S.items.length,answered=S.items.filter((_,k)=>S.ans[k]&&S.ans[k].length).length;
+  const left=S.mode==="exam"?(S.endAt-Date.now())/1000:0;
+  let optsHtml=it.order.map((oi,pos)=>{
+    const on=sel.includes(oi),isAns=q.a.includes(oi);
+    let cls="opt"+(multi?" multi":""),note="";
+    if(checked){if(isAns){cls+=" right";note=on?"Your answer, correct":"Correct answer"}else if(on){cls+=" wrong";note="Your answer"}}
+    return `<li><button class="${cls}" data-act="pick" data-o="${oi}" aria-pressed="${on}" ${checked?"disabled":""}><span class="k">${L[pos]}</span><span>${esc(q.o[oi])}${note?`<span class="note">${note}</span>`:""}</span></button></li>`;
+  }).join("");
+  const need=q.a.length,canCheck=sel.length===need;
+  let explain="";
+  if(checked){const ok=isCorrect(i);explain=`<div class="explain ${ok?"ok":"bad"}" role="status"><h3>${ok?"Correct.":"Not quite."}</h3><p>${esc(q.e)}</p></div>`}
+  const last=i===total-1;
+  let actions="";
+  if(S.mode==="practice"){
+    actions=checked
+      ?`<button class="btn btn-primary" data-act="${last?"finish":"next"}">${last?"See results":"Next question"}</button>`
+      :`<button class="btn btn-primary" data-act="check" ${canCheck?"":"disabled"}>Check answer</button>`;
+  }else{
+    actions=last?`<button class="btn btn-primary" data-act="askfinish">Review and submit</button>`:`<button class="btn btn-primary" data-act="next">Next question</button>`;
+  }
+  const rail=S.items.map((_,k)=>`<i class="${k===i?"cur":statusOf(k)}"></i>`).join("");
+  const nav=S.items.map((_,k)=>`<button class="${statusOf(k)}${k===i?" cur":""}${S.flags.has(k)?" fl":""}" data-act="go" data-i="${k}" aria-label="Question ${k+1}${S.flags.has(k)?", flagged":""}">${k+1}</button>`).join("");
+  const unanswered=total-answered;
+  app.innerHTML=`<header class="qtop"><div class="wrap">
+      <button class="ghost" data-act="home">Exit</button>
+      <span class="qcount">Question ${i+1} <small>of ${total}</small></span>
+      <span class="sp" style="flex:1"></span>
+      ${S.mode==="exam"?`<span class="timer${left<300?" low":""}" id="timer" aria-label="Time remaining">${fmtTime(left)}</span>`:`<span class="count">${S.items.filter((_,k)=>S.checked[k]&&isCorrect(k)).length} correct so far</span>`}
+    </div><div class="rail" aria-hidden="true">${rail}</div></header>
+  <main class="wrap qgrid">
+    <section class="qcard" style="--dc:${D.color}" aria-labelledby="qt">
+      <span class="chip">${D.name}</span>
+      <h2 class="qtext" id="qt">${esc(q.q)}</h2>
+      <span class="pick">${multi?`Choose ${need}`:"Choose 1"}</span>
+      <ul class="opts" role="list">${optsHtml}</ul>
+      ${explain}
+      <div class="qactions">
+        <button class="btn btn-quiet" data-act="prev" ${i===0?"disabled":""}>Previous</button>
+        <button class="flagbtn" data-act="flag" aria-pressed="${S.flags.has(i)}">${S.flags.has(i)?"Flagged":"Flag for review"}</button>
+        <span class="sp"></span>
+        ${actions}
+      </div>
+    </section>
+    <aside class="nav" aria-label="Question navigator">
+      <h3>${answered} of ${total} answered</h3>
+      <div class="navgrid">${nav}</div>
+      <div class="legend"><span><i style="background:var(--surface-2);border-color:var(--brand)"></i>Answered</span>${S.mode==="practice"?`<span><i style="background:var(--ok-bg);border-color:var(--ok)"></i>Right</span><span><i style="background:var(--bad-bg);border-color:var(--bad)"></i>Wrong</span>`:""}<span><i style="background:var(--flag);border-color:var(--flag);border-radius:50%"></i>Flagged</span></div>
+      ${S.mode==="exam"?(S.confirm?`<div class="confirm" role="alertdialog" aria-label="Submit exam"><p>${unanswered?`${unanswered} question${unanswered>1?"s are":" is"} unanswered and will count as wrong. `:""}${S.flags.size?`${S.flags.size} flagged. `:""}Submit now?</p><div class="row"><button class="btn btn-primary" data-act="finish">Submit exam</button><button class="btn btn-quiet" data-act="cancelfinish">Keep working</button></div></div>`:`<button class="btn btn-quiet" data-act="askfinish">Submit exam</button>`):`<button class="btn btn-quiet" data-act="finish">End practice</button>`}
+      <p class="keys">Keys: <kbd>A</kbd>–<kbd>${L[it.order.length-1]}</kbd> select, <kbd>Enter</kbd> ${S.mode==="practice"?"check or next":"next"}, <kbd>←</kbd><kbd>→</kbd> move, <kbd>F</kbd> flag</p>
+    </aside>
+  </main>`;
+}
+
+function pick(oi){
+  const i=S.cur,q=Q[S.items[i].qi];if(S.mode==="practice"&&S.checked[i])return;
+  let sel=(S.ans[i]||[]).slice();
+  if(q.a.length>1){if(sel.includes(oi))sel=sel.filter(x=>x!==oi);else if(sel.length<q.a.length)sel.push(oi);else{sel.shift();sel.push(oi)}}
+  else sel=[oi];
+  S.ans[i]=sel;renderQuiz();
+}
+
+/* ===== results ===== */
+function finish(timeUp){
+  stopTimer();S.done=true;S.timeUp=!!timeUp;S.elapsed=(Date.now()-S.start)/1000;
+  const total=S.items.length;let c=0;const dom={};
+  S.items.forEach((it,i)=>{const d=Q[it.qi].d;dom[d]=dom[d]||{c:0,t:0};dom[d].t++;if(isCorrect(i)){c++;dom[d].c++}});
+  const p=total?Math.round(c/total*100):0;
+  S.result={c,t:total,p,dom};
+  if(total){store.history.push({at:Date.now(),mode:S.mode,label:S.label,c,t:total,p,dom});if(store.history.length>40)store.history=store.history.slice(-40);save()}
+  S.filter=S.mode==="exam"?"wrong":"all";
+  renderResults();
+}
+function renderResults(){
+  const r=S.result,pass=r.p>=65,exam=S.mode==="exam";
+  const R=78,C=2*Math.PI*R,off=C*(1-r.p/100);
+  const color=exam?(pass?"var(--ok)":"var(--bad)"):"var(--brand)";
+  const weakest=ORDER.filter(d=>r.dom[d]).sort((a,b)=>r.dom[a].c/r.dom[a].t-r.dom[b].c/r.dom[b].t)[0];
+  const list=S.items.map((it,i)=>({it,i,ok:isCorrect(i)})).filter(x=>S.filter==="all"||(S.filter==="wrong"&&!x.ok)||(S.filter==="flag"&&S.flags.has(x.i)));
+  app.innerHTML=header()+`<main class="wrap">
+    <section class="res-hero">
+      <div class="ring" role="img" aria-label="Score ${r.p} percent">
+        <svg width="180" height="180" viewBox="0 0 180 180"><circle cx="90" cy="90" r="${R}" fill="none" stroke="var(--surface-2)" stroke-width="16"/><circle cx="90" cy="90" r="${R}" fill="none" stroke="${color}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}"/></svg>
+        <div class="v"><div><b>${r.p}%</b><span>${r.c} of ${r.t} correct</span></div></div>
+      </div>
+      <div>
+        <h1>${exam?(pass?"You passed this mock.":"Not there yet."):"Practice set complete."}</h1>
+        <p>${S.timeUp?"Time ran out, so the exam was submitted automatically. ":""}${exam?(pass?`You cleared the 65% mark with ${r.c} correct. Aim for 75% or higher on a few mocks before booking.`:`You need 26 correct to pass, and you got ${r.c}. `):""}${weakest&&r.dom[weakest].c<r.dom[weakest].t?`Your weakest section was ${DOMAINS[weakest].name}. `:""}Time used: ${fmtTime(S.elapsed)}.</p>
+        <div class="cta">
+          ${exam?`<button class="btn btn-primary" data-act="exam">Take another mock</button>`:`<button class="btn btn-primary" data-act="again">Practice again</button>`}
+          ${weakest?`<button class="btn btn-quiet" data-act="practice-d" data-d="${weakest}">Drill ${DOMAINS[weakest].name}</button>`:""}
+          <button class="btn btn-quiet" data-act="home">Back to home</button>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2 style="font-size:22px;margin-bottom:12px">Score by section</h2>
+      <div class="bd">
+        ${ORDER.filter(d=>r.dom[d]).map(d=>{const v=r.dom[d],pc=Math.round(v.c/v.t*100);return `<div class="bd-row" style="--dc:${DOMAINS[d].color}"><div class="nm">${DOMAINS[d].name}<small>${v.c} of ${v.t} correct</small></div><div class="track"><i style="width:${pc}%"></i></div><div class="pc">${pc}%</div></div>`}).join("")}
+        <div class="bd-note">The thin line on each bar marks the 65% pass mark.</div>
+      </div>
+    </section>
+    <section style="padding-bottom:60px">
+      <div class="filterbar">
+        <h2 style="font-size:22px;margin-right:auto">Review answers</h2>
+        <div class="seg" id="segR">
+          <button data-f="wrong" aria-pressed="${S.filter==="wrong"}">Missed (${r.t-r.c})</button>
+          <button data-f="flag" aria-pressed="${S.filter==="flag"}">Flagged (${S.flags.size})</button>
+          <button data-f="all" aria-pressed="${S.filter==="all"}">All (${r.t})</button>
+        </div>
+      </div>
+      <div class="review">${list.length?list.map(({it,i,ok})=>reviewCard(it,i,ok)).join(""):`<div class="empty">${S.filter==="wrong"?"You didn’t miss any. Nice work.":"Nothing to show for this filter."}</div>`}</div>
+    </section>
+  </main>`;
+  window.scrollTo(0,0);
+}
+function reviewCard(it,i,ok){
+  const q=Q[it.qi],sel=S.ans[i]||[];
+  return `<article class="rv${ok?"":" bad"}" style="--dc:${DOMAINS[q.d].color}">
+    <span class="chip">Question ${i+1}, ${DOMAINS[q.d].name}${S.flags.has(i)?", flagged":""}</span>
+    <h3 class="qtext">${esc(q.q)}</h3>
+    <ul>${it.order.map((oi,pos)=>{const isA=q.a.includes(oi),on=sel.includes(oi);const cls=isA?"c":on?"w":"";const lab=isA&&on?"Your answer, correct":isA?"Correct":on?"Your answer":"";return `<li class="${cls}">${L[pos]}. ${esc(q.o[oi])}${lab?`<b>${lab}</b>`:""}</li>`}).join("")}</ul>
+    ${sel.length?"":`<p><strong>Not answered.</strong></p>`}
+    <p>${esc(q.e)}</p>
+  </article>`;
+}
+
+/* ===== study ===== */
+const study={d:"all",term:"",nw:false};
+function renderStudy(){
+  stopTimer();S=null;
+  app.innerHTML=header()+`<main class="wrap" style="padding-bottom:60px">
+    <section style="padding:36px 0 0">
+      <h1 style="font-size:clamp(28px,4vw,40px)">Study list</h1>
+      <p class="lede" style="margin-top:8px">All ${Q.length} questions with answers and explanations.</p>
+      <div class="filterbar" style="margin-top:12px">
+        <input class="search" id="term" type="search" placeholder="Search questions, answers or explanations" value="${esc(study.term)}" aria-label="Search questions">
+        <div class="seg" id="segS">
+          <button data-sd="all" aria-pressed="${study.d==="all"}">All</button>
+          ${ORDER.map(d=>`<button data-sd="${d}" aria-pressed="${study.d===d}">${d==="H"?"Headless":DOMAINS[d].name.replace("Agentforce ","")}</button>`).join("")}
+        </div>
+        <div class="seg"><button data-act="new-toggle" aria-pressed="${study.nw}">New in v2 only</button></div>
+      </div>
+      <p class="count" id="scount"></p>
+      <div class="review" id="slist"></div>
+    </section>
+  </main>`;
+  drawStudy();window.scrollTo(0,0);
+}
+function drawStudy(){
+  const t=study.term.trim().toLowerCase();
+  const rows=Q.map((q,i)=>({q,i})).filter(({q})=>(study.d==="all"||q.d===study.d)&&(!study.nw||q.nw)&&(!t||(q.q+" "+q.o.join(" ")+" "+q.e).toLowerCase().includes(t)));
+  $("#scount").textContent=rows.length+" question"+(rows.length===1?"":"s");
+  $("#slist").innerHTML=rows.length?rows.map(({q},n)=>`<article class="rv" style="--dc:${DOMAINS[q.d].color}">
+    <span class="chip">${DOMAINS[q.d].name}${q.a.length>1?`, choose ${q.a.length}`:""}${q.nw?`<span class="newtag">New in v2</span>`:""}</span>
+    <h3 class="qtext">${esc(q.q)}</h3>
+    <ul>${q.o.map((o,k)=>`<li class="${q.a.includes(k)?"c":""}">${L[k]}. ${esc(o)}${q.a.includes(k)?"<b>Correct</b>":""}</li>`).join("")}</ul>
+    <p>${esc(q.e)}</p></article>`).join(""):`<div class="empty">No questions match “${esc(study.term)}”. Try a shorter term or another section.</div>`;
+}
+
+/* ===== events ===== */
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.closest("#segD")){const d=b.dataset.d;if(prefs.domains.has(d)&&prefs.domains.size>1)prefs.domains.delete(d);else prefs.domains.add(d);b.setAttribute("aria-pressed",prefs.domains.has(d));return}
+  if(b.closest("#segN")){prefs.count=b.dataset.n==="All"?"All":Number(b.dataset.n);b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));return}
+  if(b.closest("#segR")){S.filter=b.dataset.f;renderResults();return}
+  if(b.closest("#segS")){study.d=b.dataset.sd;b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawStudy();return}
+  const act=b.dataset.act;if(!act)return;
+  switch(act){
+    case "home":renderHome();break;
+    case "study":renderStudy();break;
+    case "exam":startExam();break;
+    case "practice-all":startPractice(ORDER,20,"Practice, all sections");break;
+    case "practice-d":startPractice([b.dataset.d],"All",DOMAINS[b.dataset.d].name);break;
+    case "practice-custom":{const ds=ORDER.filter(d=>prefs.domains.has(d));startPractice(ds,prefs.count,ds.length===4?"Practice, all sections":"Practice, "+ds.map(d=>DOMAINS[d].name).join(" + "));break}
+    case "practice-new":startPracticeNew();break;
+    case "new-toggle":study.nw=!study.nw;b.setAttribute("aria-pressed",study.nw);drawStudy();break;
+    case "again":{if(S.newOnly){startPracticeNew();break}const ds=[...new Set(S.items.map(it=>Q[it.qi].d))];startPractice(ds,S.items.length,S.label);break}
+    case "pick":pick(Number(b.dataset.o));break;
+    case "check":S.checked[S.cur]=true;renderQuiz();break;
+    case "next":if(S.cur<S.items.length-1){S.cur++;S.confirm=false;renderQuiz();window.scrollTo(0,0)}break;
+    case "prev":if(S.cur>0){S.cur--;S.confirm=false;renderQuiz();window.scrollTo(0,0)}break;
+    case "go":S.cur=Number(b.dataset.i);renderQuiz();window.scrollTo(0,0);break;
+    case "flag":S.flags.has(S.cur)?S.flags.delete(S.cur):S.flags.add(S.cur);renderQuiz();break;
+    case "askfinish":S.confirm=true;renderQuiz();break;
+    case "cancelfinish":S.confirm=false;renderQuiz();break;
+    case "finish":finish(false);break;
+    case "clear":store.history=[];save();renderHome();break;
+  }
+});
+app.addEventListener("input",e=>{if(e.target.id==="term"){study.term=e.target.value;drawStudy()}});
+document.addEventListener("keydown",e=>{
+  if(!S||S.done||e.target.tagName==="INPUT"||e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key.toUpperCase(),it=S.items[S.cur];
+  const pos=L.indexOf(k);
+  if(k.length===1&&pos>-1&&pos<it.order.length){pick(it.order[pos]);return}
+  if(e.key==="Enter"){const btn=app.querySelector('.qactions [data-act="check"]:not(:disabled),.qactions [data-act="next"],.qactions [data-act="finish"]');if(btn&&document.activeElement.tagName!=="BUTTON"){e.preventDefault();btn.click()}return}
+  if(e.key==="ArrowRight"&&S.cur<S.items.length-1){S.cur++;renderQuiz()}
+  else if(e.key==="ArrowLeft"&&S.cur>0){S.cur--;renderQuiz()}
+  else if(k==="F"){S.flags.has(S.cur)?S.flags.delete(S.cur):S.flags.add(S.cur);renderQuiz()}
+});
+renderHome();
+</script>
+</body>
+</html>
